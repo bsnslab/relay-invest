@@ -19,12 +19,13 @@
       --smoke: #F3F3F3;
       --paper: #E9E9EB;
       --white: #FFFFFF;
-      --card-dark: #17171D;
+      --card-dark: #16161C;
+      --card-dark-2: #1E1E26;
       --gray: #848486;
       --caption: #4A4A50;
       --silver: #BDBDBF;
       --hair: #D6D6D8;
-      --hair-dark: #25252C;
+      --hair-dark: #26262E;
       --tq: #00E1B3;   /* Turquoise: YOUR TURN on dark, nothing else */
       --pg: #00B99B;   /* Persian Green: YOUR TURN on light paper */
       --disp-ar: "RELAY Arabic Display", "IBM Plex Sans Arabic", sans-serif;
@@ -58,7 +59,7 @@
       letter-spacing: 0.02em;
     }
 
-    /* ── HEADER (matches real RELAY site: signature + one hairline + 2 links + lang) ── */
+    /* ── HEADER (matches real RELAY site: signature + hairline + 2 links + lang) ── */
     .hd {
       position: fixed;
       top: 0;
@@ -82,7 +83,7 @@
     }
     .hd-logo { display: inline-flex; align-items: center; direction: ltr; }
     .hd-logo svg { height: 18px; width: auto; display: block; }
-    .hd-nav { display: flex; align-items: center; gap: 24px; }
+    .hd-nav { display: flex; align-items: center; gap: 22px; }
     .hd-nav a, .hd-lang {
       color: #FFFFFF;
       text-decoration: none;
@@ -93,13 +94,12 @@
       cursor: pointer;
       font-family: inherit;
       padding: 6px 2px;
-      opacity: 0.86;
-      transition: opacity 0.15s;
+      opacity: 0.88;
     }
     .hd-nav a:hover, .hd-lang:hover { opacity: 1; }
     .hd-lang { font-family: var(--mono); font-size: 12.5px; }
 
-    /* ── HERO (100svh · Apple-clean · Blur-to-sharp entrance + Turquoise blinking bar) ── */
+    /* ── HERO (100svh · Blur-to-sharp + Live Typewriter Rotating Subject + Blinking Turquoise Bar) ── */
     .hero {
       min-height: 100svh;
       background: var(--ink);
@@ -117,46 +117,56 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 24px;
+      gap: 22px;
     }
     .hero-tag {
-      font-size: 13px;
-      color: var(--gray);
-      letter-spacing: 0.03em;
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      font-size: 13px;
+      color: var(--silver);
     }
-    .hero-tag .pill { width: 22px; height: 7px; border-radius: 999px; background: var(--tq); display: inline-block; }
+    .bar-pill {
+      display: inline-block;
+      width: 22px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--tq);
+      flex: none;
+    }
+    .bar-pill.pg { background: var(--pg); }
+    .bar-pill.ink { background: var(--ink); }
+
     .hero h1 {
       font-size: clamp(38px, 6.2vw, 76px);
-      line-height: 1.18;
+      line-height: 1.2;
       letter-spacing: -0.015em;
-      animation: heroFocus 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: heroFocus 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes heroFocus {
-      from { opacity: 0; filter: blur(10px); transform: translateY(10px); }
-      to   { opacity: 1; filter: blur(0); transform: translateY(0); }
+      0% { opacity: 0; filter: blur(10px); transform: translateY(10px); }
+      100% { opacity: 1; filter: blur(0); transform: translateY(0); }
     }
-    .hero-bar {
+    .hero-type-wrap { display: inline-block; color: var(--smoke); }
+    .hero-cursor {
       display: inline-block;
-      width: 0.72em;
-      height: 0.21em;
+      width: 0.66em;
+      height: 0.2em;
       border-radius: 999px;
       background: var(--tq);
       vertical-align: baseline;
       margin-inline-start: 0.14em;
-      animation: blink 1.15s steps(1, end) infinite;
+      animation: blinkBar 1s steps(1, end) infinite;
     }
-    @keyframes blink {
-      0%, 56% { opacity: 1; }
-      57%, 100% { opacity: 0.15; }
+    @keyframes blinkBar {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0.16; }
     }
     .hero-sub {
       font-size: clamp(16px, 1.8vw, 20px);
       color: var(--silver);
-      max-width: 46ch;
-      animation: heroFocus 1.05s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+      max-width: 48ch;
+      line-height: 1.7;
     }
     .hero-meta {
       display: flex;
@@ -166,41 +176,81 @@
       font-size: 13.5px;
       color: var(--gray);
       margin-top: 4px;
-      animation: heroFocus 1.1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+    .hero-meta strong { color: var(--smoke); font-weight: 600; }
     .hero-cta {
-      margin-top: 12px;
+      margin-top: 14px;
       display: inline-flex;
       align-items: center;
       gap: 10px;
       padding: 13px 28px;
-      min-height: 46px;
       border-radius: 999px;
       border: 1px solid var(--hair-dark);
       color: var(--smoke);
       text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .hero-cta:hover { border-color: var(--tq); transform: translateY(2px); }
+
+    /* ── FIELD PICKER (clean, light band — drives the live cinema below) ── */
+    .pick {
+      background: var(--ink);
+      border-top: 1px solid var(--hair-dark);
+      padding: clamp(56px, 8vw, 96px) clamp(20px, 5vw, 48px) clamp(32px, 5vw, 56px);
+      text-align: center;
+    }
+    .pick-inner {
+      max-width: 680px;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .pick h2 { font-size: clamp(26px, 3.6vw, 40px); line-height: 1.25; }
+    .pick-opts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .opt-btn {
+      background: var(--card-dark);
+      border: 1px solid var(--hair-dark);
+      color: var(--silver);
+      padding: 12px 24px;
+      min-height: 46px;
+      border-radius: 999px;
+      font-family: inherit;
       font-size: 14.5px;
       font-weight: 600;
-      transition: border-color 0.2s, background 0.2s, color 0.2s;
-      animation: heroFocus 1.15s 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, border-color 0.18s, transform 0.15s;
     }
-    .hero-cta:hover { border-color: var(--tq); color: var(--tq); }
+    .opt-btn:hover { border-color: var(--silver); color: var(--smoke); }
+    .opt-btn.is-on {
+      background: var(--tq);
+      border-color: var(--tq);
+      color: var(--ink);
+    }
 
-    /* ── PINNED SCROLL CINEMA (exact spirit of real RELAY site3.py!) ── */
+    /* ── CINEMATIC PINNED 4-ACT LIVE-MOTION STORY ── */
     .story {
       position: relative;
-      height: 620vh;
+      height: 440vh;
       background: var(--ink);
     }
     .sticky {
       position: sticky;
       top: 0;
       height: 100svh;
-      width: 100%;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: center;
-      padding: 76px clamp(20px, 4vw, 48px) 36px;
+      align-items: center;
+      padding: 76px clamp(16px, 4vw, 40px) 28px;
       overflow: hidden;
     }
     .stage {
@@ -209,370 +259,541 @@
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 24px; /* Constant caption gap (24px desktop / 20px phone) */
     }
-
-    /* Dynamic compact card column — caption sits at exact 24px (20px phone) underneath */
-    .col {
-      position: relative;
+    .visual-col {
       width: 100%;
-      min-height: 220px;
-      transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      min-height: 300px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
     }
     .scene {
       position: absolute;
-      inset-inline: 0;
-      bottom: 0;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
       opacity: 0;
-      filter: blur(8px);
-      transform: translateY(14px) scale(0.985);
+      transform: translateY(18px) scale(0.985);
       pointer-events: none;
-      transition: opacity 0.34s ease, filter 0.34s ease, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.42s cubic-bezier(0.22,1,0.36,1), transform 0.42s cubic-bezier(0.22,1,0.36,1);
     }
-    .scene.is-on {
+    .scene.is-show {
       opacity: 1;
-      filter: blur(0);
       transform: translateY(0) scale(1);
       pointer-events: auto;
     }
 
-    /* Minimal dark/light RELAY stage cards */
-    .kard {
-      width: 100%;
-      background: var(--card-dark);
-      border: 1px solid var(--hair-dark);
-      border-radius: 20px;
-      padding: 26px 24px;
-      color: var(--smoke);
-    }
-    .kard.is-tq {
-      background: var(--tq);
-      border-color: var(--tq);
-      color: var(--ink);
-    }
-    .kard-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      color: var(--gray);
-      margin-bottom: 18px;
-    }
-    .kard.is-tq .kard-top { color: rgba(15, 15, 19, 0.65); }
-
-    /* Scene 1: 3 rising pills (Market) */
-    .s1-list { display: flex; flex-direction: column; gap: 10px; }
-    .s1-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--ink);
-      border: 1px solid var(--hair-dark);
-      border-radius: 12px;
-      padding: 13px 16px;
-      font-size: 14.5px;
-      font-weight: 600;
-      opacity: 0.35;
-      transform: translateY(6px);
-      transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.35s ease;
-    }
-    .s1-row.lit { opacity: 1; transform: translateY(0); border-color: #363640; }
-    .s1-row span:last-child { font-family: var(--mono); font-size: 12.5px; color: var(--gray); }
-
-    /* Scene 2: Live Rising Handoff Chain (Left-to-Right per approved identity!) */
-    .s2-chain {
-      direction: ltr;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-block: 6px 14px;
-    }
-    .s2-chain svg { width: 100%; max-width: 440px; height: auto; display: block; }
-    .s2-bar { transition: fill 0.35s ease, stroke 0.35s ease, opacity 0.35s ease; }
-    .s2-status {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid var(--hair-dark);
-      padding-top: 14px;
-      font-size: 13.5px;
-    }
-    .s2-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--tq);
-      color: var(--ink);
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    /* Scene 3: Margins animation */
-    .s3-row { margin-bottom: 16px; }
-    .s3-row:last-child { margin-bottom: 0; }
-    .s3-lbl { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 8px; }
-    .s3-track { height: 12px; border-radius: 999px; background: var(--ink); overflow: hidden; }
-    .s3-fill { height: 100%; border-radius: 999px; width: 0%; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-    .s3-note {
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--hair-dark);
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      color: var(--silver);
-    }
-
-    /* Scene 4: The Deal in 3 sharp numbers */
-    .s4-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .s4-cell {
-      background: var(--ink);
-      border: 1px solid var(--hair-dark);
-      border-radius: 14px;
-      padding: 16px 12px;
-      text-align: center;
-    }
-    .s4-cell strong { display: block; font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-    .s4-cell span { font-size: 12px; color: var(--gray); }
-
-    /* Scene 5: Use of Funds Capsule Bar */
-    .s5-bar {
-      display: flex;
-      height: 16px;
-      border-radius: 999px;
-      overflow: hidden;
-      gap: 3px;
-      margin-bottom: 18px;
-    }
-    .s5-seg { height: 100%; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); width: 0%; }
-    .s5-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .s5-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--ink);
-      border-radius: 10px;
-      padding: 10px 13px;
-      font-size: 13px;
-    }
-
-    /* Scene 6: Turquoise Governance / Delivery Card (echoing .kard.pk!) */
-    .s6-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14.5px; font-weight: 600; }
-    .s6-list li { display: flex; align-items: center; gap: 10px; }
-    .s6-list li::before { content: ""; width: 16px; height: 5px; border-radius: 999px; background: var(--ink); flex: none; }
-
-    /* Subtitle Caption (constant 24px desktop / 20px phone below the stage!) */
-    .caps {
-      margin-top: 24px;
-      width: 100%;
-      text-align: center;
-    }
-    .cap-eye {
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--gray);
-      margin-bottom: 6px;
-    }
-    .cap-eye.is-tq { color: var(--tq); }
-    .cap-h {
-      font-family: var(--disp-ar);
-      font-size: clamp(22px, 2.8vw, 30px);
-      font-weight: 700;
-      line-height: 1.28;
-      color: var(--smoke);
-      margin-bottom: 6px;
-    }
-    html[lang="en"] .cap-h { font-family: var(--disp-en); text-transform: uppercase; }
-    .cap-h em { font-style: normal; color: var(--tq); }
-    .cap-p {
-      font-size: 15px;
-      color: var(--silver);
-      max-width: 44ch;
-      margin-inline: auto;
-    }
-
-    /* 6 Pill Progress Tabs (.segs) — clickable to jump cleanly */
-    .segs {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 22px;
-      direction: ltr;
-    }
-    .seg {
-      width: 28px;
-      height: 6px;
-      border-radius: 999px;
-      background: #2C2C34;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      transition: width 0.25s ease, background 0.25s ease;
-    }
-    .seg.is-done { background: var(--gray); }
-    .seg.is-cur { width: 46px; background: var(--tq); }
-
-    /* ── ACT 3: ULTRA-CLEAN SIMULATOR (White Smoke #F3F3F3) ── */
-    .sim-sec {
-      background: var(--smoke);
-      color: var(--ink);
-      padding: clamp(72px, 9vw, 120px) clamp(20px, 4vw, 48px);
-    }
-    .sim-wrap { max-width: 780px; margin-inline: auto; }
-    .sim-head { text-align: center; margin-bottom: 36px; }
-    .sim-head h2 { font-size: clamp(30px, 4.2vw, 48px); line-height: 1.2; margin-bottom: 10px; }
-    .sim-head p { font-size: 16px; color: var(--caption); }
-
-    .sim-card {
-      background: var(--white);
-      border: 1px solid var(--hair);
-      border-radius: 22px;
-      padding: clamp(24px, 4vw, 38px);
+    /* Act 01: Live Typing Chat Scene */
+    .chat-box {
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 10px;
+      width: 100%;
     }
-    .sim-amt-row {
+    .bubble {
+      padding: 14px 18px;
+      border-radius: 16px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      max-width: 90%;
+      border: 1px solid var(--hair-dark);
+    }
+    .bubble.client {
+      align-self: flex-start;
+      background: var(--card-dark);
+      color: var(--smoke);
+    }
+    .bubble.relay {
+      align-self: flex-end;
+      background: var(--card-dark-2);
+      color: var(--silver);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s, transform 0.35s;
+    }
+    .bubble.relay.is-in { opacity: 1; transform: translateY(0); }
+    .bubble-who {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--gray);
+      margin-bottom: 5px;
+      display: block;
+    }
+    .type-caret {
+      display: inline-block;
+      width: 8px;
+      height: 14px;
+      background: var(--tq);
+      border-radius: 2px;
+      vertical-align: -2px;
+      margin-inline-start: 4px;
+      animation: blinkBar 0.7s steps(1, end) infinite;
+    }
+    .brief-chip {
+      align-self: flex-end;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-dark);
+      border: 1px solid var(--tq);
+      color: var(--smoke);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s, transform 0.35s;
+    }
+    .brief-chip.is-in { opacity: 1; transform: translateY(0); }
+
+    /* Act 02: Live Agent Progress Card + Rising Chain */
+    .kard-ag {
+      background: var(--card-dark);
+      border: 1px solid var(--hair-dark);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      width: 100%;
+    }
+    .ag-top {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: 12px;
     }
-    .sim-amt-row label { font-size: 14px; color: var(--caption); font-weight: 500; }
-    .sim-amt-val { font-size: clamp(28px, 4vw, 38px); font-weight: 700; color: var(--ink); }
-
-    input[type="range"] {
-      width: 100%;
-      accent-color: var(--pg);
-      height: 6px;
-      cursor: pointer;
-    }
-
-    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill-btn {
-      background: var(--smoke);
-      border: 1px solid var(--hair);
-      color: var(--caption);
-      padding: 8px 15px;
-      min-height: 38px;
+    .ag-proj { font-size: 15px; font-weight: 700; color: var(--smoke); }
+    .ag-pct { font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--tq); }
+    .ag-track {
+      height: 8px;
       border-radius: 999px;
-      font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
+      background: #23232C;
+      overflow: hidden;
     }
-    .pill-btn.active { background: var(--ink); border-color: var(--ink); color: var(--smoke); }
-
-    .sim-toggles { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    .tg-lbl { display: block; font-size: 12.5px; color: var(--gray); margin-bottom: 8px; }
-    .tg-bar {
+    .ag-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: var(--tq);
+      transition: width 0.25s ease-out;
+    }
+    .ag-chain {
+      direction: ltr;
       display: flex;
-      background: var(--smoke);
-      border: 1px solid var(--hair);
-      border-radius: 999px;
-      padding: 4px;
-      gap: 4px;
+      justify-content: center;
+      padding-block: 4px;
     }
-    .tg-opt {
-      flex: 1;
-      background: transparent;
-      border: none;
-      border-radius: 999px;
-      padding: 9px 10px;
-      min-height: 38px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--caption);
-      cursor: pointer;
+    .ag-chain svg { width: 100%; max-width: 440px; height: auto; display: block; }
+    .chain-bar { transition: fill 0.35s, stroke 0.35s, opacity 0.35s; }
+    .chain-bar.is-pulse { animation: barPulse 1.1s ease-in-out infinite; }
+    @keyframes barPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
     }
-    .tg-opt.active { background: var(--ink); color: var(--smoke); }
+    .ag-status {
+      font-size: 13.5px;
+      color: var(--silver);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--hair-dark);
+      padding-top: 14px;
+    }
 
-    /* Single dark result strip — 3 crisp numbers ONLY */
-    .sim-res {
-      background: var(--ink);
-      color: var(--smoke);
-      border-radius: 16px;
-      padding: 24px 22px;
+    /* Act 03: Live Animated Cursor Picking Option B + «اعتماد → اعتمدت» */
+    .decision-card {
+      background: var(--card-dark);
+      border: 1px solid var(--hair-dark);
+      border-radius: 18px;
+      padding: 22px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
     }
-    .sim-res-top {
+    .dec-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--silver);
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--hair-dark);
+      margin-bottom: 14px;
+      font-size: 13.5px;
     }
-    .sim-tier-pill {
+    .dec-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-weight: 600;
-      color: var(--smoke);
+      color: var(--tq);
+      font-weight: 700;
     }
-    .sim-tier-pill i { width: 16px; height: 6px; border-radius: 999px; background: var(--tq); display: inline-block; }
-
-    .sim-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .sim-kpi span { display: block; font-size: 12px; color: var(--gray); margin-bottom: 4px; }
-    .sim-kpi strong { display: block; font-size: clamp(20px, 2.8vw, 28px); font-weight: 700; line-height: 1.2; }
-    .sim-kpi small { display: block; font-size: 12px; color: var(--silver); margin-top: 4px; }
-    .sim-kpi.is-tq strong { color: var(--tq); }
-
-    .sim-disc { font-size: 12px; color: var(--gray); text-align: center; line-height: 1.65; }
-
-    /* ── ACT 4: «الدور عليك» (matches real site's section.turn — Form opens in place!) ── */
-    .turn-sec {
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .tile {
+      background: var(--ink);
+      border: 1.5px solid var(--hair-dark);
+      border-radius: 12px;
+      padding: 14px 10px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      transition: border-color 0.25s, transform 0.2s, background 0.25s;
+    }
+    .tile svg { width: 100%; max-width: 84px; height: 56px; display: block; }
+    .tile-lbl { font-family: var(--mono); font-size: 11px; color: var(--gray); }
+    .tile.is-picked {
+      border-color: var(--tq);
+      transform: scale(1.03);
+    }
+    .tile.is-picked .tile-lbl { color: var(--tq); font-weight: 600; }
+    .approve-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .approve-pill {
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid var(--hair-dark);
+      background: var(--ink);
+      color: var(--silver);
+      transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.2s;
+    }
+    .approve-pill.is-ok {
       background: var(--tq);
+      border-color: var(--tq);
       color: var(--ink);
-      padding: clamp(76px, 10vw, 130px) clamp(20px, 4vw, 48px);
+      transform: scale(1.03);
+    }
+    /* Animated Team Cursor */
+    .team-cursor {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 5;
+      left: 78%;
+      top: 76%;
+      opacity: 0;
+      transition: left 0.85s cubic-bezier(0.22,1,0.36,1), top 0.85s cubic-bezier(0.22,1,0.36,1), opacity 0.3s, transform 0.16s;
+    }
+    .team-cursor.is-vis { opacity: 1; }
+    .team-cursor.at-b { left: 49%; top: 44%; }
+    .team-cursor.at-click { left: 49%; top: 44%; transform: scale(0.84); }
+    .team-cursor.at-approve { left: 16%; top: 82%; }
+
+    /* Act 04: Live Sweeping Economics Bars + Counting Numbers */
+    .econ-card {
+      background: var(--card-dark);
+      border: 1px solid var(--hair-dark);
+      border-radius: 18px;
+      padding: 24px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .ebar-item { display: flex; flex-direction: column; gap: 7px; }
+    .ebar-head { display: flex; justify-content: space-between; font-size: 13.5px; }
+    .ebar-track { height: 11px; border-radius: 999px; background: #23232C; overflow: hidden; }
+    .ebar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.85s cubic-bezier(0.22,1,0.36,1);
+    }
+    .econ-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      border-top: 1px solid var(--hair-dark);
+      padding-top: 16px;
+    }
+    .ekpi {
+      background: var(--ink);
+      border: 1px solid var(--hair-dark);
+      border-radius: 12px;
+      padding: 12px;
       text-align: center;
     }
-    .turn-wrap { max-width: 640px; margin-inline: auto; }
-    .turn-sec h2 { font-size: clamp(44px, 7vw, 84px); line-height: 1.1; margin-bottom: 14px; }
-    .turn-sec .turn-sub { font-size: clamp(16px, 1.8vw, 20px); font-weight: 500; margin-bottom: 28px; color: var(--ink); }
+    .ekpi span { display: block; font-size: 11.5px; color: var(--gray); margin-bottom: 4px; }
+    .ekpi strong { font-size: 19px; font-weight: 700; color: var(--smoke); }
+    .ekpi.hi strong { color: var(--tq); }
 
-    .btn-ink {
-      display: inline-flex;
+    /* Fixed Subtitle Caption + 4 Clickable Step Bars (right under visual!) */
+    .caps {
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: var(--ink);
+      gap: 8px;
+    }
+    .cap-eyebrow { font-family: var(--mono); font-size: 12px; color: var(--gray); }
+    .cap-title {
+      font-family: var(--disp-ar);
+      font-size: clamp(22px, 3vw, 32px);
+      font-weight: 700;
+      line-height: 1.28;
       color: var(--smoke);
-      border: none;
+    }
+    .cap-title em { font-style: normal; color: var(--tq); }
+    .cap-sub { font-size: 14.5px; color: var(--silver); max-width: 44ch; }
+    .segs {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      direction: ltr;
+    }
+    .seg {
+      width: 34px;
+      height: 7px;
       border-radius: 999px;
-      padding: 15px 34px;
-      min-height: 52px;
+      background: #2A2A32;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.25s, width 0.25s;
+    }
+    .seg.is-done { background: var(--gray); }
+    .seg.is-on { background: var(--tq); width: 52px; }
+
+    /* ── SIMULATOR + LIVE ANIMATED QUARTERLY PAYOUT CHART (White Smoke Light Section) ── */
+    .calc-sec {
+      background: var(--smoke);
+      color: var(--ink);
+      padding: clamp(72px, 9vw, 112px) clamp(20px, 4vw, 48px);
+    }
+    .wrap { width: 100%; max-width: 960px; margin-inline: auto; }
+    .sec-head { text-align: center; margin-bottom: 40px; }
+    .sec-head h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.22; margin-bottom: 10px; }
+    .sec-head p { font-size: 16px; color: var(--caption); max-width: 52ch; margin-inline: auto; }
+
+    .calc-card {
+      background: var(--white);
+      border: 1px solid var(--hair);
+      border-radius: 22px;
+      padding: clamp(22px, 4vw, 42px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: stretch;
+    }
+    .calc-left { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+    .amt-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+    .amt-top label { font-size: 13.5px; color: var(--caption); font-weight: 600; }
+    .amt-val { font-size: clamp(28px, 3vw, 38px); font-weight: 700; color: var(--ink); }
+    input[type="range"] { width: 100%; accent-color: var(--pg); height: 6px; cursor: pointer; }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .pill {
+      background: var(--smoke);
+      border: 1px solid var(--hair);
+      color: var(--caption);
+      padding: 6px 13px;
+      min-height: 36px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .pill.is-on { background: var(--ink); border-color: var(--ink); color: var(--smoke); font-weight: 600; }
+
+    .ctrl-lbl { display: block; font-size: 13px; color: var(--caption); font-weight: 600; margin-bottom: 8px; }
+    .tog-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tog-row.three { grid-template-columns: repeat(3, 1fr); }
+    .tog-btn {
+      background: var(--smoke);
+      border: 1px solid var(--hair);
+      color: var(--caption);
+      padding: 11px 10px;
+      border-radius: 12px;
       font-family: inherit;
-      font-size: 15.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      text-decoration: none;
-      transition: opacity 0.15s;
+      text-align: center;
     }
-    .btn-ink:hover { opacity: 0.9; }
+    .tog-btn small { display: block; font-size: 11px; font-weight: 400; color: var(--gray); margin-top: 2px; }
+    .tog-btn.is-on { background: var(--ink); border-color: var(--ink); color: var(--smoke); }
+    .tog-btn.is-on small { color: var(--tq); }
 
-    /* In-place expandable form (hidden until investor clicks — zero clutter!) */
-    .turn-form-wrap {
-      display: none;
-      margin-top: 28px;
+    /* Right side: Dark live result panel + animated quarterly payout bars */
+    .calc-right {
       background: var(--ink);
       color: var(--smoke);
-      border-radius: 20px;
-      padding: clamp(22px, 4vw, 34px);
-      text-align: start;
+      border-radius: 18px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
     }
-    .turn-form-wrap.open { display: block; animation: heroFocus 0.35s ease both; }
-    .fg-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-    .f-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    .fg-2 .f-field { margin-bottom: 0; }
-    .f-field label { font-size: 12.5px; color: var(--silver); }
-    .f-field input, .f-field select {
+    .cr-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--hair-dark);
+      padding-bottom: 14px;
+      gap: 10px;
+    }
+    .tier-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--smoke);
+    }
+    .cr-main { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .cr-box {
       background: var(--card-dark);
+      border: 1px solid var(--hair-dark);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .cr-box.hi { border-color: var(--tq); }
+    .cr-box span { display: block; font-size: 12px; color: var(--gray); margin-bottom: 5px; }
+    .cr-box strong { display: block; font-size: clamp(20px, 2.2vw, 27px); font-weight: 700; }
+    .cr-box.hi strong { color: var(--tq); }
+    .cr-box small { display: block; font-size: 11.5px; color: var(--silver); margin-top: 4px; }
+
+    /* Live Animated Quarterly Distribution Bars */
+    .qchart-wrap {
+      border-top: 1px solid var(--hair-dark);
+      padding-top: 16px;
+    }
+    .qchart-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--gray);
+      margin-bottom: 12px;
+    }
+    .qbars {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 7px;
+      align-items: end;
+      height: 86px;
+      direction: ltr;
+    }
+    .qbar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 5px;
+    }
+    .qbar-val { font-family: var(--mono); font-size: 9.5px; color: var(--silver); }
+    .qbar-stick {
+      width: 100%;
+      max-width: 28px;
+      border-radius: 999px;
+      background: var(--tq);
+      height: 14%;
+      transition: height 0.45s cubic-bezier(0.22,1,0.36,1), background 0.25s, opacity 0.25s;
+    }
+    .qbar-col.is-off .qbar-stick { background: #26262E; height: 10% !important; }
+    .qbar-col.is-off .qbar-val { opacity: 0.25; }
+    .qbar-lbl { font-family: var(--mono); font-size: 10px; color: var(--gray); }
+
+    .calc-note { font-size: 11.5px; color: var(--gray); line-height: 1.6; }
+
+    /* Compact Use of Funds + Governance Strip (Zero Clutter) */
+    .trust-strip {
+      margin-top: 28px;
+      background: var(--white);
+      border: 1px solid var(--hair);
+      border-radius: 18px;
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .uof-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      gap: 3px;
+    }
+    .uof-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 20px;
+      font-size: 13px;
+      color: var(--caption);
+    }
+    .uof-legend strong { color: var(--ink); }
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-top: 1px solid var(--hair);
+      padding-top: 16px;
+      font-size: 12.5px;
+      color: var(--caption);
+    }
+    .tpill {
+      background: var(--smoke);
+      border: 1px solid var(--hair);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* ── YOUR TURN / CONVERSION SECTION (Clean Minimal Form) ── */
+    .turn-sec {
+      background: var(--ink);
+      color: var(--smoke);
+      padding: clamp(72px, 9vw, 112px) clamp(20px, 4vw, 48px) 64px;
+      border-top: 1px solid var(--hair-dark);
+    }
+    .turn-grid {
+      max-width: 920px;
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(32px, 5vw, 60px);
+      align-items: start;
+    }
+    .turn-copy h2 { font-size: clamp(34px, 4.5vw, 54px); line-height: 1.18; margin-block: 14px 16px; }
+    .turn-copy p { font-size: 15.5px; color: var(--silver); margin-bottom: 24px; }
+    .turn-meta {
+      border-top: 1px solid var(--hair-dark);
+      padding-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: var(--gray);
+    }
+    .turn-meta strong { color: var(--smoke); }
+
+    .form-box {
+      background: var(--card-dark);
+      border: 1px solid var(--hair-dark);
+      border-radius: 20px;
+      padding: clamp(22px, 4vw, 36px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fld { display: flex; flex-direction: column; gap: 6px; }
+    .fld label { font-size: 12.5px; color: var(--silver); }
+    .fld input, .fld select {
+      background: var(--ink);
       border: 1px solid var(--hair-dark);
       color: var(--smoke);
       padding: 12px 14px;
@@ -581,622 +802,941 @@
       font-family: inherit;
       font-size: 14.5px;
     }
-    .f-field input:focus, .f-field select:focus { outline: none; border-color: var(--tq); }
-    .f-check {
+    .fld input:focus, .fld select:focus { outline: none; border-color: var(--tq); }
+    .chk {
       display: flex;
       align-items: flex-start;
       gap: 10px;
       font-size: 12px;
-      color: var(--silver);
-      margin-bottom: 12px;
+      color: var(--gray);
       line-height: 1.55;
     }
-    .f-check input { width: 17px; height: 17px; margin-top: 3px; accent-color: var(--tq); flex: none; }
-    .btn-tq-full {
-      width: 100%;
+    .chk input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--tq); flex: none; }
+    .btn-submit {
+      margin-top: 6px;
       background: var(--tq);
       color: var(--ink);
       border: none;
       border-radius: 999px;
-      min-height: 48px;
+      min-height: 50px;
       font-family: inherit;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      margin-top: 6px;
     }
+    .btn-submit:hover { opacity: 0.92; }
     .f-msg {
       display: none;
-      margin-top: 14px;
-      padding: 14px;
-      border: 1px solid var(--tq);
+      padding: 14px 16px;
       border-radius: 12px;
+      border: 1px solid var(--tq);
+      background: var(--ink);
       font-size: 13.5px;
-      line-height: 1.65;
+      line-height: 1.6;
     }
-    .f-msg.show { display: block; }
+    .f-msg.is-on { display: block; }
+    .wa-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      background: var(--tq);
+      color: var(--ink);
+      text-decoration: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13.5px;
+    }
 
-    /* ── FOOTER (1 clean line) ── */
     footer {
       background: var(--ink);
-      color: var(--gray);
-      padding: 36px clamp(20px, 4vw, 48px);
-      font-size: 12.5px;
+      border-top: 1px solid var(--hair-dark);
+      padding: 32px clamp(20px, 4vw, 48px) 44px;
       text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
+      font-size: 12px;
+      color: var(--gray);
+      line-height: 1.75;
     }
-    footer svg { height: 18px; width: auto; display: block; }
+    footer p { max-width: 78ch; margin: 8px auto 0; }
 
-    @media (max-width: 680px) {
+    @media (max-width: 820px) {
+      .calc-card, .turn-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
       .hd-logo svg { height: 15px; }
       .hd-nav { gap: 14px; }
-      .hd-nav a { font-size: 13px; }
-      .caps { margin-top: 20px; }
-      .s4-grid, .sim-toggles, .sim-kpis, .fg-2 { grid-template-columns: 1fr; }
-      .s5-grid { grid-template-columns: 1fr; }
-      .sim-amt-row { flex-direction: column; gap: 4px; }
+      .stage { gap: 20px; }
+      .visual-col { min-height: 270px; }
+      .cr-main, .f-row, .econ-kpis { grid-template-columns: 1fr; }
+      .tog-row.three { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .story { height: auto; }
-      .sticky { position: static; height: auto; padding-block: 56px; }
-      .col { height: auto !important; display: flex; flex-direction: column; gap: 20px; }
-      .scene { position: static; opacity: 1 !important; filter: none !important; transform: none !important; pointer-events: auto; }
-      .hero-bar { animation: none; }
-      * { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+      .hero h1 { animation: none; filter: none; opacity: 1; transform: none; }
+      .hero-cursor, .type-caret, .chain-bar.is-pulse { animation: none; }
+      * { transition: none !important; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Header (Approved v08 Signature SVG) -->
+  <!-- Header (Exact RELAY v08 Signature SVG + mix-blend-mode: difference) -->
   <header class="hd">
     <a href="#top" class="hd-logo" aria-label="RELAY">
-      <svg viewBox="0 0 4823.099 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RELAY">
+      <svg viewBox="0 0 4823.099 640" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path fill="#FFFFFF" fill-rule="nonzero" d="M203.636 640C91.171 640 -0 548.829 0 436.364C0 323.898 91.171 232.727 203.636 232.727L525.725 232.727C524.334 223.093 523.636 213.371 523.636 203.636C523.636 91.171 614.807 0 727.273 0L1541.818 0C1654.283 0 1745.455 91.171 1745.455 203.636C1745.455 316.102 1654.283 407.273 1541.818 407.273L1219.73 407.273C1221.12 416.907 1221.818 426.629 1221.818 436.364C1221.818 548.829 1130.647 640 1018.182 640L203.636 640ZM727.273 407.273L1195.93 407.273C1206.641 407.273 1215.324 398.59 1215.324 387.879C1215.324 386.155 1215.094 384.438 1214.641 382.775C1190.476 294.185 1110.009 232.727 1018.182 232.727L549.524 232.727C538.813 232.727 530.13 241.41 530.13 252.121C530.13 253.845 530.36 255.562 530.814 257.225C554.979 345.815 635.446 407.273 727.273 407.273ZM1949.091 0L2325.455 0C2437.92 0 2529.091 91.171 2529.091 203.636C2529.091 290.094 2475.211 363.967 2399.197 393.51L2547.091 640L2335.091 640L2195.455 407.273L2129.091 407.273L2129.091 640L1949.091 640ZM2129.091 146L2129.091 250L2287.091 250C2315.81 250 2339.091 226.719 2339.091 198C2339.091 169.281 2315.81 146 2287.091 146ZM2592.491 0L3019.491 0C3059.808 0 3092.491 32.683 3092.491 73C3092.491 113.317 3059.808 146 3019.491 146L2772.491 146L2772.491 250L2988.491 250C3024.942 250 3054.491 279.549 3054.491 316C3054.491 352.451 3024.942 382 2988.491 382L2772.491 382L2772.491 490L3027.491 490C3068.912 490 3102.491 523.579 3102.491 565C3102.491 606.421 3068.912 640 3027.491 640L2592.491 640ZM3148.491 0L3328.491 0L3328.491 490L3519.491 490C3560.912 490 3594.491 523.579 3594.491 565C3594.491 606.421 3560.912 640 3519.491 640L3148.491 640ZM3857.395 0L4069.395 0L4333.075 640L4133.075 640L4097.576 543.273L3829.214 543.273L3793.715 640L3593.715 640ZM3963.395 177.657L3879.126 407.273L4047.664 407.273ZM4146.227 0L4342.699 0L4484.663 232.727L4626.627 0L4823.099 0L4574.663 407.273L4574.663 640L4394.663 640L4394.663 407.273Z"/>
       </svg>
     </a>
-    <nav class="hd-nav" aria-label="Navigation">
+    <nav class="hd-nav">
       <a href="#calc" data-i18n="nav_calc">الحاسبة</a>
       <a href="#turn" data-i18n="nav_turn">الدور عليك</a>
       <button type="button" class="hd-lang" id="langBtn">EN</button>
     </nav>
   </header>
 
-  <!-- ACT 1: HERO (Clean, calm, zero clutter) -->
+  <!-- 1. HERO -->
   <section class="hero" id="top">
     <div class="hero-inner">
-      <div class="hero-tag"><span class="pill"></span><span data-i18n="hero_tag">دعوة شراكة خاصة — جدة، 2026</span></div>
-      <h1 data-i18n-html="hero_h1">استثمر في محرّك<br/>الإنتاج الإبداعي<span class="hero-bar" aria-hidden="true"></span></h1>
+      <div class="hero-tag">
+        <span class="bar-pill" aria-hidden="true"></span>
+        <span data-i18n="hero_tag">دعوة شراكة خاصة — جدة، 2026</span>
+      </div>
+      <h1>
+        <span data-i18n="hero_prefix">استثمر في محرّك</span><br/>
+        <span class="hero-type-wrap" id="heroTyped">الإنتاج الإبداعي</span><span class="hero-cursor" aria-hidden="true"></span>
+      </h1>
       <p class="hero-sub" data-i18n="hero_sub">
         مشاركة بالأرباح التشغيلية في RELAY لمدة سنة أو سنتين — من 5,000 إلى 300,000 ريال.
       </p>
       <div class="hero-meta">
-        <span class="num">600,000 SAR</span>
-        <span data-i18n="hm_1">توزيع ربع سنوي</span>
-        <span data-i18n="hm_2">مضاربة شرعية</span>
+        <span><strong class="num">600,000 SAR</strong> <span data-i18n="hm_1">سقف الجولة</span></span>
+        <span><strong class="num">40%</strong> <span data-i18n="hm_2">وعاء أرباح المستثمرين</span></span>
+        <span data-i18n="hm_3">توزيع ربع سنوي</span>
       </div>
-      <a href="#story" class="hero-cta" data-i18n="hero_cta">خذ نظرة ↓</a>
+      <a href="#picker" class="hero-cta" data-i18n="hero_cta">خذ نظرة ↓</a>
     </div>
   </section>
 
-  <!-- ACT 2: PINNED SCROLL CINEMA (6 Effortless Visual Beats — matches real RELAY scroll feel!) -->
-  <section class="story" id="story" aria-label="Investment Story">
+  <!-- 2. FIELD PICKER (Live changes the entire cinema below) -->
+  <section class="pick" id="picker">
+    <div class="pick-inner">
+      <h2 data-i18n="pick_h">اختر المجال، وشوف الأرباح كيف تنبني.</h2>
+      <div class="pick-opts" role="tablist">
+        <button type="button" class="opt-btn is-on" data-f="arch" data-i18n="f_arch">مكتب معماري</button>
+        <button type="button" class="opt-btn" data-f="id" data-i18n="f_id">وكالة تصميم</button>
+        <button type="button" class="opt-btn" data-f="mkt" data-i18n="f_mkt">شركة تسويق</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PINNED 4-ACT LIVE-MOTION SCROLL CINEMA -->
+  <section class="story" id="story">
     <div class="sticky">
       <div class="stage">
-        <div class="col" id="stageCol">
+        <div class="visual-col">
 
-          <!-- Beat 01: The Market -->
-          <div class="scene is-on" data-scene="0">
-            <div class="kard">
-              <div class="kard-top">
-                <span data-i18n="s1_k_l">القطاعات الثلاثة في المملكة</span>
-                <span class="mono">B2B RETAINERS</span>
+          <!-- ACT 01: Live Typing Chat -->
+          <div class="scene is-show" data-act="0">
+            <div class="chat-box">
+              <div class="bubble client">
+                <span class="bubble-who" id="chatWho">CLIENT · ARCHITECTURE OFFICE</span>
+                <span id="chatTyped"></span><span class="type-caret" id="chatCaret"></span>
               </div>
-              <div class="s1-list">
-                <div class="s1-row lit" id="r1"><span data-i18n="s1_v1">مكاتب العمارة</span><span>55K + 22K/mo</span></div>
-                <div class="s1-row lit" id="r2"><span data-i18n="s1_v2">وكالات التصميم</span><span>45K + 18K/mo</span></div>
-                <div class="s1-row lit" id="r3"><span data-i18n="s1_v3">شركات التسويق</span><span>35K + 15K/mo</span></div>
+              <div class="bubble relay" id="chatReply">
+                <span class="bubble-who">RELAY SYSTEM</span>
+                <span id="chatReplyTxt">تم استلام البريف. الوكيل المتخصص بدأ التجهيز الآن.</span>
+              </div>
+              <div class="brief-chip" id="chatFile">
+                <span class="bar-pill" style="width:14px;height:5px;"></span>
+                <span class="mono" id="chatFileName">BRIEF_VILLA_900M.PDF</span>
+                <span class="mono" style="color: var(--tq);">✓</span>
               </div>
             </div>
           </div>
 
-          <!-- Beat 02: The RELAY Engine (Approved Rising Handoff Chain) -->
-          <div class="scene" data-scene="1">
-            <div class="kard">
-              <div class="kard-top">
-                <span data-i18n="s2_k_l">سلسلة التسليم — نظام RELAY</span>
-                <span class="mono" style="color: var(--tq);">YOUR TURN</span>
+          <!-- ACT 02: Live Ticking Agent Card + Animated Rising Chain -->
+          <div class="scene" data-act="1">
+            <div class="kard-ag">
+              <div class="ag-top">
+                <div>
+                  <div class="mono" style="font-size:11px;color:var(--gray);" id="agTag">AGENT PIPELINE</div>
+                  <div class="ag-proj" id="agProj">فيلا المحمدية — 3 دراسات كتل</div>
+                </div>
+                <div class="ag-pct" id="agPct">0%</div>
               </div>
-              <div class="s2-chain">
-                <svg viewBox="0 0 460 110" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect class="s2-bar" x="10"  y="74" width="96" height="24" rx="12" fill="#2A2A34"/>
-                  <rect class="s2-bar" x="78"  y="60" width="96" height="24" rx="12" fill="#3E3E4A"/>
-                  <rect class="s2-bar" x="146" y="46" width="96" height="24" rx="12" fill="#848486"/>
-                  <rect class="s2-bar" x="214" y="32" width="96" height="24" rx="12" fill="#00E1B3"/>
-                  <rect class="s2-bar" x="282" y="18" width="96" height="24" rx="12" stroke="#BDBDBF" stroke-width="2"/>
+              <div class="ag-track"><div class="ag-fill" id="agFill"></div></div>
+              <div class="ag-chain">
+                <svg viewBox="0 0 560 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect id="cb0" class="chain-bar" x="10"  y="60" width="96" height="22" rx="11" fill="#2A2A32"/>
+                  <rect id="cb1" class="chain-bar" x="96"  y="50" width="96" height="22" rx="11" fill="#3A3A44"/>
+                  <rect id="cb2" class="chain-bar" x="182" y="40" width="96" height="22" rx="11" fill="#848486"/>
+                  <rect id="cb3" class="chain-bar" x="268" y="30" width="96" height="22" rx="11" stroke="#BDBDBF" stroke-width="2" fill="none"/>
+                  <rect id="cb4" class="chain-bar" x="354" y="20" width="96" height="22" rx="11" stroke="#848486" stroke-width="1.8" fill="none"/>
+                  <rect id="cb5" class="chain-bar" x="440" y="10" width="96" height="22" rx="11" stroke="#5A5A62" stroke-width="1.8" fill="none"/>
                 </svg>
               </div>
-              <div class="s2-status">
-                <span style="color: var(--silver);" data-i18n="s2_st">الوكيل يجهّز 80% من الشغل في 48 ساعة</span>
-                <span class="s2-pill" data-i18n="s2_badge">دورك</span>
+              <div class="ag-status">
+                <span id="agStatusTxt">يقرأ البريف ويحلل الاشتراطات...</span>
+                <span class="mono" style="font-size:12px;color:var(--gray);" id="agEta">48h</span>
               </div>
             </div>
           </div>
 
-          <!-- Beat 03: Unit Economics / Margins -->
-          <div class="scene" data-scene="2">
-            <div class="kard">
-              <div class="kard-top">
-                <span data-i18n="s3_k_l">الهامش الإجمالي والصافي</span>
-                <span class="mono">UNIT ECONOMICS</span>
+          <!-- ACT 03: Live Animated Cursor Picking Option B + Approval Morph -->
+          <div class="scene" data-act="2">
+            <div class="decision-card">
+              <div class="dec-head">
+                <span class="dec-badge"><span class="bar-pill" style="width:16px;height:6px;"></span><span data-i18n="dec_turn">دورك — قرار فريق العميل</span></span>
+                <span class="mono" style="font-size:11.5px;color:var(--gray);" id="decAsk">3 OPTIONS READY</span>
               </div>
-              <div class="s3-row">
-                <div class="s3-lbl"><strong style="color: var(--tq);">RELAY</strong><strong class="num" style="color: var(--tq);">71% إجمالي · 43% صافي</strong></div>
-                <div class="s3-track"><div class="s3-fill" id="barRelay" style="background: var(--tq);"></div></div>
+              <div class="tiles" id="decTiles">
+                <div class="tile" id="tileA">
+                  <svg viewBox="0 0 90 60" fill="none"><rect x="12" y="18" width="26" height="30" rx="4" fill="#2A2A32"/><rect x="44" y="10" width="34" height="38" rx="4" fill="#3E3E48"/></svg>
+                  <span class="tile-lbl">OPTION A</span>
+                </div>
+                <div class="tile" id="tileB">
+                  <svg viewBox="0 0 90 60" fill="none"><rect x="10" y="26" width="38" height="22" rx="11" fill="#848486"/><rect x="36" y="12" width="44" height="22" rx="11" fill="#00E1B3"/></svg>
+                  <span class="tile-lbl">OPTION B</span>
+                </div>
+                <div class="tile" id="tileC">
+                  <svg viewBox="0 0 90 60" fill="none"><rect x="14" y="14" width="62" height="14" rx="4" fill="#2A2A32"/><rect x="14" y="34" width="42" height="14" rx="4" fill="#3E3E48"/></svg>
+                  <span class="tile-lbl">OPTION C</span>
+                </div>
               </div>
-              <div class="s3-row">
-                <div class="s3-lbl"><span style="color: var(--gray);" data-i18n="s3_trad">الوكالة التقليدية</span><span class="num" style="color: var(--gray);">38% · 18%</span></div>
-                <div class="s3-track"><div class="s3-fill" id="barTrad" style="background: var(--gray);"></div></div>
+              <div class="approve-row">
+                <span style="font-size:13px;color:var(--silver);" id="decLine">اختر التوجه المناسب للاستكمال</span>
+                <span class="approve-pill" id="approveBtn">اعتماد</span>
               </div>
-              <div class="s3-note">
-                <span data-i18n="s3_be">نقطة التعادل التشغيلي</span>
-                <strong style="color: var(--smoke);" data-i18n="s3_be_v">4 عملاء نشطين فقط</strong>
-              </div>
+              <!-- Animated Team Cursor -->
+              <svg class="team-cursor" id="teamCursor" viewBox="0 0 24 24" fill="none">
+                <path d="M4 3L20 11L12.8 13.4L10.4 20.5L4 3Z" fill="#00E1B3" stroke="#0F0F13" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
             </div>
           </div>
 
-          <!-- Beat 04: The Deal -->
-          <div class="scene" data-scene="3">
-            <div class="kard">
-              <div class="kard-top">
-                <span data-i18n="s4_k_l">هيكل الجولة الخاصة</span>
-                <span class="mono">PROFIT SHARE</span>
+          <!-- ACT 04: Live Sweeping Economics Bars + Ticking Numbers -->
+          <div class="scene" data-act="3">
+            <div class="econ-card">
+              <div class="ebar-item">
+                <div class="ebar-head"><strong style="color:var(--tq);" data-i18n="ec_r_lbl">هامش RELAY الإجمالي (أنظمة وكلاء)</strong><strong class="num" style="color:var(--tq);" id="barRelayPct">0%</strong></div>
+                <div class="ebar-track"><div class="ebar-fill" id="barRelayFill" style="background: var(--tq);"></div></div>
               </div>
-              <div class="s4-grid">
-                <div class="s4-cell"><strong class="num">600K</strong><span data-i18n="s4_c1">سقف الجولة (ريال)</span></div>
-                <div class="s4-cell"><strong class="num" style="color: var(--tq);">35%</strong><span data-i18n="s4_c2">سقف وعاء الأرباح</span></div>
-                <div class="s4-cell"><strong data-i18n="s4_c3_v">1–2 سنة</strong><span data-i18n="s4_c3">توزيع ربع سنوي</span></div>
+              <div class="ebar-item">
+                <div class="ebar-head"><span style="color:var(--gray);" data-i18n="ec_t_lbl">الوكالة التقليدية (توظيف)</span><span class="num" style="color:var(--gray);" id="barTradPct">0%</span></div>
+                <div class="ebar-track"><div class="ebar-fill" id="barTradFill" style="background: var(--gray);"></div></div>
               </div>
-            </div>
-          </div>
-
-          <!-- Beat 05: Use of Funds -->
-          <div class="scene" data-scene="4">
-            <div class="kard">
-              <div class="kard-top">
-                <span data-i18n="s5_k_l">أين يُوظَّف رأس المال</span>
-                <span class="mono">600,000 SAR</span>
+              <div class="econ-kpis">
+                <div class="ekpi"><span data-i18n="ek_1">نقطة التعادل</span><strong id="ekBe">3 عملاء</strong></div>
+                <div class="ekpi hi"><span data-i18n="ek_2">صافي السنة 1</span><strong class="num" id="ekY1">1.35M</strong></div>
+                <div class="ekpi hi"><span data-i18n="ek_3">صافي السنة 2</span><strong class="num" id="ekY2">2.45M</strong></div>
               </div>
-              <div class="s5-bar">
-                <div class="s5-seg" id="u1" style="background: #F3F3F3;"></div>
-                <div class="s5-seg" id="u2" style="background: #00E1B3;"></div>
-                <div class="s5-seg" id="u3" style="background: #848486;"></div>
-                <div class="s5-seg" id="u4" style="background: #4A4A50;"></div>
-              </div>
-              <div class="s5-grid">
-                <div class="s5-item"><span data-i18n="u_1">الوكلاء والتقنية</span><strong class="num">35%</strong></div>
-                <div class="s5-item"><span data-i18n="u_2">المبيعات B2B</span><strong class="num" style="color: var(--tq);">30%</strong></div>
-                <div class="s5-item"><span data-i18n="u_3">التشغيل والجودة</span><strong class="num">20%</strong></div>
-                <div class="s5-item"><span data-i18n="u_4">الاحتياطي والحوكمة</span><strong class="num">15%</strong></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Beat 06: Governance / Trust (Turquoise Delivery Card) -->
-          <div class="scene" data-scene="5">
-            <div class="kard is-tq">
-              <div class="kard-top">
-                <span style="font-weight: 700;" data-i18n="s6_k_l">ضوابط الشراكة والحوكمة</span>
-                <span class="mono" style="font-weight: 600;">TRANSPARENCY</span>
-              </div>
-              <ul class="s6-list">
-                <li data-i18n="s6_b1">مضاربة شرعية حقيقية — بدون وعود بعائد مضمون</li>
-                <li data-i18n="s6_b2">تقرير مالي ربع سنوي وقوائم سنوية مراجَعة</li>
-                <li data-i18n="s6_b3">عقد معتمد من محامٍ سعودي قبل أي تحويل</li>
-              </ul>
             </div>
           </div>
 
         </div>
 
-        <!-- Low Movie-Subtitle Caption (always 24px / 20px right below the active card!) -->
+        <!-- Subtitle Caption (always 24px under visual!) -->
         <div class="caps">
-          <div class="cap-eye" id="capEye">01 — السوق</div>
-          <div class="cap-h" id="capH">ثلاثة قطاعات متعطشة للسرعة.</div>
-          <p class="cap-p" id="capP">الوكالات التقليدية عالقة بين رواتب عالية، أو أدوات AI سطحية.</p>
-          <div class="segs" id="segs" role="tablist" aria-label="Story Steps">
-            <button type="button" class="seg is-cur" data-go="0" aria-label="Step 1"></button>
-            <button type="button" class="seg" data-go="1" aria-label="Step 2"></button>
-            <button type="button" class="seg" data-go="2" aria-label="Step 3"></button>
-            <button type="button" class="seg" data-go="3" aria-label="Step 4"></button>
-            <button type="button" class="seg" data-go="4" aria-label="Step 5"></button>
-            <button type="button" class="seg" data-go="5" aria-label="Step 6"></button>
+          <div class="cap-eyebrow" id="capEye">01 — الطلب والبريف</div>
+          <div class="cap-title" id="capTitle">العميل يرسل الطلب. النظام يبدأ فوراً.</div>
+          <div class="cap-sub" id="capSub">تأسيس بـ 65,000 ريال واشتراك شهري 26,000 ريال للمكتب الواحد.</div>
+          <div class="segs" role="tablist" aria-label="Story steps">
+            <button type="button" class="seg is-on" data-jump="0" aria-label="Step 1"></button>
+            <button type="button" class="seg" data-jump="1" aria-label="Step 2"></button>
+            <button type="button" class="seg" data-jump="2" aria-label="Step 3"></button>
+            <button type="button" class="seg" data-jump="3" aria-label="Step 4"></button>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ACT 3: ULTRA-MINIMAL PROFIT-SHARE CALCULATOR -->
-  <section class="sim-sec" id="calc">
-    <div class="sim-wrap">
-      <div class="sim-head">
-        <h2 data-i18n="calc_h">احسب حصتك في 5 ثوانٍ.</h2>
-        <p data-i18n="calc_p">حرّك المبلغ واختر المدة والسيناريو — كل شي واضح قدامك.</p>
+  <!-- 4. INTERACTIVE PROFIT-SHARE SIMULATOR + LIVE QUARTERLY PAYOUT CHART -->
+  <section class="calc-sec" id="calc">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="c_h">احسب حصتك من الأرباح.</h2>
+        <p data-i18n="c_p">حرّك المبلغ واختر المدة والسيناريو — شوف توزيعاتك الربع سنوية تتحدث مباشرة قدامك.</p>
       </div>
 
-      <div class="sim-card">
-        <div>
-          <div class="sim-amt-row">
-            <label for="amtSlider" data-i18n="calc_amt">مبلغ المشاركة</label>
-            <div class="sim-amt-val num" id="amtVal">50,000 SAR</div>
-          </div>
-          <input type="range" id="amtSlider" min="5000" max="300000" step="5000" value="50000" style="margin-top: 12px;" />
-          <div class="pill-row" style="margin-top: 14px;">
-            <button type="button" class="pill-btn" data-amt="5000">5K</button>
-            <button type="button" class="pill-btn" data-amt="25000">25K</button>
-            <button type="button" class="pill-btn active" data-amt="50000">50K</button>
-            <button type="button" class="pill-btn" data-amt="150000">150K</button>
-            <button type="button" class="pill-btn" data-amt="300000">300K</button>
-          </div>
-        </div>
-
-        <div class="sim-toggles">
+      <div class="calc-card">
+        <div class="calc-left">
           <div>
-            <span class="tg-lbl" data-i18n="calc_term">مدة العقد</span>
-            <div class="tg-bar" id="termBar">
-              <button type="button" class="tg-opt" data-term="1" data-i18n="t_1">سنة واحدة</button>
-              <button type="button" class="tg-opt active" data-term="2" data-i18n="t_2">سنتان (+معامل)</button>
+            <div class="amt-top">
+              <label for="amtRange" data-i18n="c_amt">مبلغ المشاركة (رأس مال المضاربة)</label>
+              <div class="amt-val num" id="amtVal">50,000 SAR</div>
+            </div>
+            <input type="range" id="amtRange" min="5000" max="300000" step="5000" value="50000" aria-label="Amount in SAR" />
+            <div class="pills">
+              <button type="button" class="pill" data-a="5000">5K</button>
+              <button type="button" class="pill" data-a="25000">25K</button>
+              <button type="button" class="pill is-on" data-a="50000">50K</button>
+              <button type="button" class="pill" data-a="150000">150K</button>
+              <button type="button" class="pill" data-a="300000">300K</button>
             </div>
           </div>
+
           <div>
-            <span class="tg-lbl" data-i18n="calc_scen">السيناريو التشغيلي</span>
-            <div class="tg-bar" id="scenBar">
-              <button type="button" class="tg-opt" data-scen="cons" data-i18n="sc_1">متحفظ</button>
-              <button type="button" class="tg-opt active" data-scen="base" data-i18n="sc_2">أساسي</button>
-              <button type="button" class="tg-opt" data-scen="up" data-i18n="sc_3">متفائل</button>
+            <span class="ctrl-lbl" data-i18n="c_term">مدة العقد الاستثماري</span>
+            <div class="tog-row" id="termTogs">
+              <button type="button" class="tog-btn" data-t="1">
+                <span data-i18n="t_1">سنة واحدة (12 شهراً)</span>
+                <small data-i18n="t_1s">3 دفعات أرباح</small>
+              </button>
+              <button type="button" class="tog-btn is-on" data-t="2">
+                <span data-i18n="t_2">سنتان (24 شهراً)</span>
+                <small data-i18n="t_2s">معامل ربح أعلى</small>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <span class="ctrl-lbl" data-i18n="c_scen">سيناريو صافي أرباح RELAY (سنة 1 / سنة 2)</span>
+            <div class="tog-row three" id="scenTogs">
+              <button type="button" class="tog-btn" data-s="cons"><span data-i18n="s_c">متحفظ</span><small class="num">750K / 1.3M</small></button>
+              <button type="button" class="tog-btn is-on" data-s="base"><span data-i18n="s_b">أساسي مستهدف</span><small class="num">1.35M / 2.45M</small></button>
+              <button type="button" class="tog-btn" data-s="up"><span data-i18n="s_u">متفائل</span><small class="num">2.0M / 3.6M</small></button>
             </div>
           </div>
         </div>
 
-        <div class="sim-res">
-          <div class="sim-res-top">
-            <span class="sim-tier-pill"><i></i><span id="outTier">الشريك النامي — Growth</span></span>
-            <span id="outGov">تقرير ربع سنوي + مراجعة نصف سنوية</span>
-          </div>
-          <div class="sim-kpis">
-            <div class="sim-kpi">
-              <span data-i18n="k_share">حصتك من صافي الربح</span>
-              <strong class="num" id="outShare">2.60%</strong>
-              <small data-i18n="k_share_s">مضاربة مدققة</small>
+        <div class="calc-right">
+          <div>
+            <div class="cr-top">
+              <span class="tier-tag"><span class="bar-pill" style="width:16px;height:6px;"></span><span id="outTier">شريك نامي — Growth</span></span>
+              <span class="mono" style="font-size:13px;color:var(--tq);" id="outShare">3.15%</span>
             </div>
-            <div class="sim-kpi is-tq">
-              <span data-i18n="k_prof">الأرباح التقديرية</span>
-              <strong class="num" id="outProf">57,200 SAR</strong>
-              <small id="outRoi">+114.4% خلال سنتين</small>
-            </div>
-            <div class="sim-kpi">
-              <span data-i18n="k_tot">الإجمالي مع رأس المال</span>
-              <strong class="num" id="outTot">107,200 SAR</strong>
-              <small id="outQ">~8,171 SAR / ربع سنوي</small>
-            </div>
-          </div>
-        </div>
 
-        <p class="sim-disc" data-i18n="calc_disc">
-          تقديرات استرشادية مبنية على النموذج التشغيلي (صافي ربح مستهدف 750 ألف سنة 1 / 1.45 مليون سنة 2 في الأساسي) وليست عوائد مضمونة.
-        </p>
+            <div class="cr-main" style="margin-top:16px;">
+              <div class="cr-box hi">
+                <span data-i18n="o_prof">الأرباح التقديرية</span>
+                <strong class="num" id="outProfit">119,700 SAR</strong>
+                <small id="outRoi">239.4% خلال سنتين</small>
+              </div>
+              <div class="cr-box">
+                <span data-i18n="o_tot">الإجمالي مع رأس المال</span>
+                <strong class="num" id="outTotal">169,700 SAR</strong>
+                <small id="outGov">تقرير ربع سنوي + مراجعة نصف سنوية</small>
+              </div>
+            </div>
+
+            <!-- Live Animated Quarterly Cashflow Bars -->
+            <div class="qchart-wrap">
+              <div class="qchart-head">
+                <span data-i18n="q_lbl">التوزيعات الربع سنوية التقديرية (بعد ربع التأسيس Q1)</span>
+                <span class="mono" style="color:var(--tq);" id="qCount">7 QUARTERS</span>
+              </div>
+              <div class="qbars" id="qBars">
+                <div class="qbar-col" data-q="0"><span class="qbar-val"></span><div class="qbar-stick"></div><span class="qbar-lbl">Q2</span></div>
+                <div class="qbar-col" data-q="1"><span class="qbar-val"></span><div class="qbar-stick"></div><span class="qbar-lbl">Q3</span></div>
+                <div class="qbar-col" data-q="2"><span class="qbar-val"></span><div class="qbar-stick"></div><span class="qbar-lbl">Q4</span></div>
+                <div class="qbar-col" data-q="3"><span class="qbar-val"></span><div class="qbar-stick"></div><span class="qbar-lbl">Q5</span></div>
+                <div class="qbar-col" data-q="4"><span class="qbar-val"></span><div class="qbar-stick"></div><span class="qbar-lbl">Q6</span></div>
+                <div class="qbar-col" data-q="5"><span class="qbar-val"></span><div class="qbar-stick"></div><span class="qbar-lbl">Q7</span></div>
+                <div class="qbar-col" data-q="6"><span class="qbar-val"></span><div class="qbar-stick"></div><span class="qbar-lbl">Q8</span></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="calc-note" data-i18n="c_note">
+            توقعات استرشادية غير مضمونة مبنية على خطة التشغيل المستهدفة. التوزيع الفعلي من صافي الربح المدقق فقط وفق أحكام المضاربة الشرعية.
+          </p>
+        </div>
+      </div>
+
+      <!-- Compact Capital Allocation & Governance Strip -->
+      <div class="trust-strip">
+        <div class="uof-bar" aria-label="Use of 600,000 SAR">
+          <div style="width:35%;background:var(--ink);"></div>
+          <div style="width:30%;background:var(--pg);"></div>
+          <div style="width:20%;background:var(--gray);"></div>
+          <div style="width:15%;background:var(--silver);"></div>
+        </div>
+        <div class="uof-legend">
+          <span><strong class="num">35%</strong> <span data-i18n="u1">هندسة الوكلاء (210K)</span></span>
+          <span><strong class="num">30%</strong> <span data-i18n="u2">مبيعات B2B جدة والرياض (180K)</span></span>
+          <span><strong class="num">20%</strong> <span data-i18n="u3">التشغيل والجودة (120K)</span></span>
+          <span><strong class="num">15%</strong> <span data-i18n="u4">احتياطي وحوكمة (90K)</span></span>
+        </div>
+        <div class="trust-pills">
+          <span class="tpill" data-i18n="tp1">سقف وعاء الجولة 40% كحد أقصى</span>
+          <span class="tpill" data-i18n="tp2">قوائم مالية مراجَعة عبر محاسب قانوني</span>
+          <span class="tpill" data-i18n="tp3">عقد مضاربة يُعتمد من محامٍ سعودي قبل التوقيع</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ACT 4: «الدور عليك» (Full Flat Turquoise #00E1B3 — Form opens cleanly in place!) -->
+  <!-- 5. YOUR TURN (Minimal 4-field Private Inquiry Form) -->
   <section class="turn-sec" id="turn">
-    <div class="turn-wrap">
-      <h2 data-i18n="turn_h">الدور عليك.</h2>
-      <p class="turn-sub" data-i18n="turn_sub">
-        جولة خاصة ومحدودة — استلم ملف البيتش ديك ومسودة العقد، أو احجز 15 دقيقة مع المؤسس.
-      </p>
-      <button type="button" class="btn-ink" id="openFormBtn" data-i18n="turn_btn">اطلب ملف الجولة الآن</button>
-
-      <div class="turn-form-wrap" id="formWrap">
-        <form id="invForm" novalidate>
-          <div class="fg-2">
-            <div class="f-field">
-              <label for="fName" data-i18n="f_name">الاسم الكامل *</label>
-              <input id="fName" type="text" required placeholder="أ. عبد الله العتيبي" />
-            </div>
-            <div class="f-field">
-              <label for="fPhone" data-i18n="f_phone">رقم الواتساب *</label>
-              <input id="fPhone" type="tel" required placeholder="05XXXXXXXX" class="ltr" />
-            </div>
-          </div>
-          <div class="fg-2">
-            <div class="f-field">
-              <label for="fAmt" data-i18n="f_amt">الشريحة المقترحة</label>
-              <select id="fAmt">
-                <option value="5,000 – 45,000 SAR (داعم)">5,000 – 45,000 SAR — داعم</option>
-                <option value="50,000 – 145,000 SAR (نامي)" selected>50,000 – 145,000 SAR — نامي</option>
-                <option value="150,000 – 300,000 SAR (استراتيجي)">150,000 – 300,000 SAR — استراتيجي</option>
-              </select>
-            </div>
-            <div class="f-field">
-              <label for="fTerm" data-i18n="f_term">المدة</label>
-              <select id="fTerm">
-                <option value="سنتان (24 شهراً)" selected>سنتان (24 شهراً)</option>
-                <option value="سنة واحدة (12 شهراً)">سنة واحدة (12 شهراً)</option>
-              </select>
-            </div>
-          </div>
-          <label class="f-check">
-            <input type="checkbox" id="fAck" required />
-            <span data-i18n="f_ack">أقرّ بأنها دعوة خاصة غير ملزمة وليست طرحاً عاماً، والأرقام استرشادية غير مضمونة. *</span>
-          </label>
-          <label class="f-check">
-            <input type="checkbox" id="fPdpl" />
-            <span data-i18n="f_pdpl">أوافق على تواصل RELAY معي بخصوص الجولة وفق نظام PDPL مع حق الإيقاف في أي وقت.</span>
-          </label>
-          <button type="submit" class="btn-tq-full" data-i18n="f_sub">إرسال واستلام الملف عبر واتساب</button>
-          <div class="f-msg" id="fMsg" role="status"></div>
-        </form>
+    <div class="turn-grid">
+      <div class="turn-copy">
+        <span class="bar-pill" aria-hidden="true"></span>
+        <h2 data-i18n="tn_h">الدور عليك.</h2>
+        <p data-i18n="tn_p">
+          الجولة مقتصرة على دائرة خاصة محدودة. سجّل بياناتك لتصلك نسخة البيتش ديك ومسودة العقد فوراً، أو نرتب جلسة 15 دقيقة مع المؤسس.
+        </p>
+        <div class="turn-meta">
+          <div><strong data-i18n="tm_loc">جدة، المملكة العربية السعودية</strong></div>
+          <div class="mono">Hi@madebyrelay.com — +966 56 801 5654</div>
+        </div>
       </div>
+
+      <form class="form-box" id="invForm" novalidate>
+        <div class="f-row">
+          <div class="fld">
+            <label for="fName" data-i18n="fl_n">الاسم الكامل *</label>
+            <input type="text" id="fName" required placeholder="أ. عبد الله العتيبي" />
+          </div>
+          <div class="fld">
+            <label for="fPhone" data-i18n="fl_p">الجوال (واتساب) *</label>
+            <input type="tel" id="fPhone" required placeholder="05XXXXXXXX" class="ltr" />
+          </div>
+        </div>
+
+        <div class="f-row">
+          <div class="fld">
+            <label for="fTier" data-i18n="fl_a">الشريحة المقترحة</label>
+            <select id="fTier">
+              <option value="5,000 – 45,000 SAR (داعم)">5,000 – 45,000 SAR — داعم</option>
+              <option value="50,000 – 145,000 SAR (نامي)" selected>50,000 – 145,000 SAR — نامي</option>
+              <option value="150,000 – 300,000 SAR (استراتيجي)">150,000 – 300,000 SAR — استراتيجي</option>
+            </select>
+          </div>
+          <div class="fld">
+            <label for="fTerm" data-i18n="fl_t">المدة</label>
+            <select id="fTerm">
+              <option value="سنتان (24 شهراً)" selected>سنتان (24 شهراً)</option>
+              <option value="سنة واحدة (12 شهراً)">سنة واحدة (12 شهراً)</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="chk">
+          <input type="checkbox" id="fAck" required />
+          <span data-i18n="fl_ack">أقرّ بأن هذه الصفحة دعوة خاصة استكشافية وليست طرحاً عاماً، وأن الأرقام المعروضة توقعات استرشادية غير مضمونة. *</span>
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="fPdpl" />
+          <span data-i18n="fl_pdpl">أوافق على تواصل RELAY معي عبر الواتساب بخصوص هذه الجولة وفق نظام حماية البيانات الشخصية السعودي (PDPL).</span>
+        </label>
+
+        <button type="submit" class="btn-submit" data-i18n="fl_btn">طلب البيتش ديك ومسودة العقد</button>
+        <div class="f-msg" id="fMsg" role="status" aria-live="polite"></div>
+      </form>
     </div>
   </section>
 
-  <!-- Minimal 1-Line Footer (Approved RELAY_ Lit-Bar Wordmark) -->
   <footer>
-    <svg viewBox="0 0 3273.572 640" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RELAY_">
-      <path fill="#F3F3F3" fill-rule="nonzero" d="M0 0L376.364 0C488.829 0 580 91.171 580 203.636C580 290.094 526.12 363.967 450.106 393.51L598 640L386 640L246.364 407.273L180 407.273L180 640L0 640Z M180 146L180 250L338 250C366.719 250 390 226.719 390 198C390 169.281 366.719 146 338 146Z M643.4 0L1070.4 0C1110.717 0 1143.4 32.683 1143.4 73C1143.4 113.317 1110.717 146 1070.4 146L823.4 146L823.4 250L1039.4 250C1075.851 250 1105.4 279.549 1105.4 316C1105.4 352.451 1075.851 382 1039.4 382L823.4 382L823.4 490L1078.4 490C1119.821 490 1153.4 523.579 1153.4 565C1153.4 606.421 1119.821 640 1078.4 640L643.4 640Z M1199.4 0L1379.4 0L1379.4 490L1570.4 490C1611.821 490 1645.4 523.579 1645.4 565C1645.4 606.421 1611.821 640 1570.4 640L1199.4 640Z M1908.304 0L2120.304 0L2383.984 640L2183.984 640L2148.485 543.273L1880.123 543.273L1844.624 640L1644.624 640Z M2014.304 177.657L1930.035 407.273L2098.573 407.273Z M2197.136 0L2393.608 0L2535.572 232.727L2677.536 0L2874.008 0L2625.572 407.273L2625.572 640L2445.572 640L2445.572 407.273Z"/>
-      <path fill="#00E1B3" d="M2748.572 490L3198.572 490C3239.993 490 3273.572 523.579 3273.572 565C3273.572 606.421 3239.993 640 3198.572 640L2748.572 640C2707.151 640 2673.572 606.421 2673.572 565C2673.572 523.579 2707.151 490 2748.572 490Z"/>
-    </svg>
-    <p data-i18n="ft_line">ريلاي — إحدى علامات MAKE+ODD، 2026 — جدة، السعودية — دعوة خاصة محدودة وليست طرحاً عاماً، والأرقام استرشادية غير مضمونة.</p>
+    <div data-i18n="ft_b">ريلاي — إحدى علامات MAKE+ODD، 2026 — جدة، المملكة العربية السعودية</div>
+    <p data-i18n="ft_l">
+      إفصاح: دعوة استكشافية خاصة لدائرة محدودة وليست طرحاً عاماً لأوراق مالية ولا وعداً بعائد مضمون. تخضع أي شراكة لتعاقد خطي مباشر معتمد قانونياً في المملكة.
+    </p>
   </footer>
 
   <script>
-    const BEATS = {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let lang = "ar";
+    let field = "arch";
+    let term = 2;
+    let scen = "base";
+    let activeAct = -1;
+
+    // Hero rotating typewriter subjects
+    const HERO_WORDS = {
+      ar: ["الإنتاج الإبداعي", "مكاتب العمارة", "وكالات التصميم", "شركات التسويق"],
+      en: ["CREATIVE PRODUCTION", "ARCHITECTURE STUDIOS", "DESIGN AGENCIES", "MARKETING TEAMS"]
+    };
+    let hwIdx = 0, hwChar = 0, hwDel = false, hwTimer = null;
+    function runHeroType() {
+      const el = document.getElementById("heroTyped");
+      const list = HERO_WORDS[lang];
+      if (reducedMotion) { el.textContent = list[0]; return; }
+      const word = list[hwIdx % list.length];
+      if (!hwDel) {
+        hwChar++;
+        el.textContent = word.slice(0, hwChar);
+        if (hwChar >= word.length) { hwDel = true; hwTimer = setTimeout(runHeroType, 1800); return; }
+        hwTimer = setTimeout(runHeroType, 68);
+      } else {
+        hwChar--;
+        el.textContent = word.slice(0, hwChar);
+        if (hwChar <= 0) { hwDel = false; hwIdx = (hwIdx + 1) % list.length; hwTimer = setTimeout(runHeroType, 260); return; }
+        hwTimer = setTimeout(runHeroType, 36);
+      }
+    }
+
+    // Field-specific live cinema data
+    const FIELDS = {
+      arch: {
+        who: "CLIENT · ARCHITECTURE OFFICE",
+        file: "BRIEF_VILLA_900M.PDF",
+        eta: "48h",
+        ar: {
+          msg: "نحتاج 3 دراسات كتل لفيلا 900م² بالمحمدية وفق اشتراطات الأمانة قبل الخميس.",
+          reply: "تم استلام البريف. وكيل العمارة بدأ تحليل الأرض وبناء البدائل الآن.",
+          proj: "فيلا المحمدية — 3 دراسات كتل",
+          st1: "يقرأ اشتراطات الأرض...", st2: "يبني 3 بدائل معمارية...", st3: "جاهز لقرار المعماري الأول",
+          sub0: "تأسيس بـ 65,000 ريال واشتراك شهري 26,000 ريال للمكتب الواحد.",
+          sub1: "الوكيل ينفّذ الجزء التشغيلي في 48 ساعة بدل 3 أسابيع.",
+          sub2: "فريق العميل يختار التوجه ويعتمد — جودة مكتب عالمي بسرعة آلة.",
+          sub3: "3 عملاء فقط يغطون كامل المصاريف الثابتة. الباقي صافي ربح للتوزيع."
+        },
+        en: {
+          msg: "We need 3 massing studies for a 900sqm Jeddah villa matching code before Thursday.",
+          reply: "Brief received. The architecture agent is generating site-compliant options now.",
+          proj: "Al-Mohammadiyah Villa — 3 Massing Studies",
+          st1: "Reading site constraints...", st2: "Generating 3 massing options...", st3: "Ready for principal architect",
+          sub0: "65,000 SAR system setup + 26,000 SAR monthly retainer per studio.",
+          sub1: "Agents handle heavy groundwork in 48 hours instead of 3 weeks.",
+          sub2: "The client team picks and approves — studio craft at machine speed.",
+          sub3: "Just 3 active clients cover fixed costs. Everything above flows to profit."
+        }
+      },
+      id: {
+        who: "CLIENT · BRANDING AGENCY",
+        file: "IDENTITY_ROLLOUT_14.PDF",
+        eta: "36h",
+        ar: {
+          msg: "اعتمدنا الشعار مع العميل — نحتاج تجهيز 14 تطبيقاً للهوية والدليل قبل الإثنين.",
+          reply: "تم استلام الماستر. وكيل الهوية بدأ توليد التطبيقات وفق الدليل الآن.",
+          proj: "هوية علامة ضيافة — 14 تطبيقاً",
+          st1: "يفحص نسب الشعار والخطوط...", st2: "يطبق الهوية على 14 مساراً...", st3: "جاهز لتدقيق المخرج الإبداعي",
+          sub0: "تأسيس بـ 55,000 ريال واشتراك شهري 22,000 ريال للوكالة الواحدة.",
+          sub1: "مضاعفة طاقة المخرج الإبداعي 4 أضعاف دون توظيف فريق إضافي.",
+          sub2: "المخرج يراجع البدائل ويعتمد التصدير بضغطة واحدة.",
+          sub3: "هامش إجمالي 71% واشتراك شهري متكرر يرفع صافي الربح كل ربع."
+        },
+        en: {
+          msg: "Logo approved — we need 14 brand touchpoints and guideline layouts by Monday.",
+          reply: "Master files loaded. The identity agent is building all 14 applications now.",
+          proj: "Hospitality Identity — 14 Rollouts",
+          st1: "Locking palette & type scale...", st2: "Rendering 14 brand layouts...", st3: "Ready for creative director",
+          sub0: "55,000 SAR system setup + 22,000 SAR monthly retainer per agency.",
+          sub1: "4x creative director throughput without linear headcount drag.",
+          sub2: "Director reviews options and approves export in one tap.",
+          sub3: "71% gross margin with compounding monthly B2B retainers."
+        }
+      },
+      mkt: {
+        who: "CLIENT · MARKETING COMPANY",
+        file: "LAUNCH_MATRIX_Q1.PDF",
+        eta: "24h",
+        ar: {
+          msg: "إطلاق موسمي خلال 5 أيام — نحتاج 18 زاوية إعلانية وجدول نشر كامل لسناب وتيك توك.",
+          reply: "تم استلام الحملة. وكيل التسويق يبني مصفوفة الهوكات والجدول الآن.",
+          proj: "حملة إطلاق — 18 زاوية إعلانية",
+          st1: "يحلل الجمهور واللهجة...", st2: "يكتب 18 زاوية وجدول 30 يوماً...", st3: "جاهز لاعتماد مدير الحساب",
+          sub0: "تأسيس بـ 45,000 ريال واشتراك شهري 18,000 ريال للشركة الواحدة.",
+          sub1: "تسليم حملة كاملة في 24 ساعة بلهجة سعودية أصلية.",
+          sub2: "مدير الحساب يختار المسار الفائز ويعتمد الإطلاق فوراً.",
+          sub3: "دورة بيع سريعة وعقود متكررة تغذّي توزيعات الأرباح الربع سنوية."
+        },
+        en: {
+          msg: "Seasonal launch in 5 days — we need 18 ad angles and a full Snap/TikTok schedule.",
+          reply: "Campaign brief synced. The marketing agent is drafting hooks and schedule now.",
+          proj: "Launch Sprint — 18 Ad Angles",
+          st1: "Mapping Saudi audience angles...", st2: "Building 18 hooks + 30-day grid...", st3: "Ready for account lead",
+          sub0: "45,000 SAR system setup + 18,000 SAR monthly retainer per company.",
+          sub1: "Full campaign matrix delivered in 24 hours in native Arabic & English.",
+          sub2: "Account lead picks the winning track and approves launch immediately.",
+          sub3: "Fast sales velocity feeding predictable quarterly profit distributions."
+        }
+      }
+    };
+
+    const ACT_META = {
       ar: [
-        { eye: "01 — الفرصة", h: "ثلاثة قطاعات متعطشة للسرعة.", p: "الوكالات التقليدية عالقة بين رواتب عالية، أو أدوات AI سطحية.", tq: false },
-        { eye: "02 — المعادلة", h: "الوكيل ينفّذ. و<em>فريقك يعتمد.</em>", p: "كل مرحلة ترفع العمل، ويتوقف النظام تلقائياً عند لحظة القرار البشري.", tq: true },
-        { eye: "03 — الأرقام", h: "هوامش تقنية، وتدفق نقدي فوري.", p: "رسوم تأسيس + اشتراكات شهرية — نقطة التعادل عند 4 عملاء فقط.", tq: false },
-        { eye: "04 — المشاركة", h: "مشاركة أرباح لسنة أو سنتين.", p: "توزيعات ربع سنوية من صافي التشغيل الفعلي بدون انتظار تخارج لسنوات.", tq: false },
-        { eye: "05 — التوظيف", h: "كل ريال يبني إيراداً متكرراً.", p: "35% تقنية ووكلاء، 30% مبيعات B2B، 20% تشغيل، و15% احتياطي.", tq: false },
-        { eye: "06 — الحوكمة", h: "شفافية كاملة و<em>عقد معتمد.</em>", p: "مضاربة شرعية بلا وعود مضمونة، وتقارير ربع سنوية عبر محاسب قانوني.", tq: true }
+        { eye: "01 — الطلب والبريف", title: "العميل يرسل الطلب. النظام يبدأ فوراً." },
+        { eye: "02 — الوكلاء يعملون", title: "الوكلاء يجهّزون الشغل بسرعة <em>4×</em>." },
+        { eye: "03 — دورك · القرار البشري", title: "يتوقف النظام عند <em>قرار فريق العميل</em>." },
+        { eye: "04 — اقتصاديات RELAY", title: "هامش <em>71%</em> — ونقطة تعادل عند 3 عملاء." }
       ],
       en: [
-        { eye: "01 — THE MARKET", h: "THREE HIGH-DEMAND VERTICALS.", p: "Traditional agencies are trapped between heavy payrolls and shallow AI.", tq: false },
-        { eye: "02 — THE ENGINE", h: "AGENTS PREPARE. <em>HUMANS DECIDE.</em>", p: "Every handoff raises the ceiling and pauses automatically at your turn.", tq: true },
-        { eye: "03 — ECONOMICS", h: "SOFTWARE MARGINS. FAST CASHFLOW.", p: "Setup fees plus monthly retainers — break-even at just 4 active clients.", tq: false },
-        { eye: "04 — THE DEAL", h: "1 OR 2-YEAR PROFIT SHARE.", p: "Quarterly operating profit distributions without waiting 7 years for an exit.", tq: false },
-        { eye: "05 — ALLOCATION", h: "EVERY RIYAL DRIVES REVENUE.", p: "35% agent tech, 30% B2B growth, 20% core delivery, 15% legal reserve.", tq: false },
-        { eye: "06 — GOVERNANCE", h: "AUDITED. <em>ZERO HYPE.</em>", p: "True Mudarabah with no guaranteed returns, quarterly reports & Saudi legal review.", tq: true }
+        { eye: "01 — REQUEST & BRIEF", title: "CLIENT SENDS BRIEF. SYSTEM STARTS." },
+        { eye: "02 — AGENTS AT WORK", title: "AGENTS PREPARE THE WORK <em>4× FASTER</em>." },
+        { eye: "03 — YOUR TURN", title: "THE WORK PAUSES FOR <em>HUMAN DECISION</em>." },
+        { eye: "04 — UNIT ECONOMICS", title: "<em>71%</em> GROSS MARGIN. BREAK-EVEN AT 3 CLIENTS." }
       ]
     };
 
-    const I18N = {
-      ar: {
-        nav_calc: "الحاسبة", nav_turn: "الدور عليك",
-        hero_tag: "دعوة شراكة خاصة — جدة، 2026",
-        hero_h1: "استثمر في محرّك<br/>الإنتاج الإبداعي<span class=\"hero-bar\" aria-hidden=\"true\"></span>",
-        hero_sub: "مشاركة بالأرباح التشغيلية في RELAY لمدة سنة أو سنتين — من 5,000 إلى 300,000 ريال.",
-        hm_1: "توزيع ربع سنوي", hm_2: "مضاربة شرعية", hero_cta: "خذ نظرة ↓",
-        s1_k_l: "القطاعات الثلاثة في المملكة", s1_v1: "مكاتب العمارة", s1_v2: "وكالات التصميم", s1_v3: "شركات التسويق",
-        s2_k_l: "سلسلة التسليم — نظام RELAY", s2_st: "الوكيل يجهّز 80% من الشغل في 48 ساعة", s2_badge: "دورك",
-        s3_k_l: "الهامش الإجمالي والصافي", s3_trad: "الوكالة التقليدية", s3_be: "نقطة التعادل التشغيلي", s3_be_v: "4 عملاء نشطين فقط",
-        s4_k_l: "هيكل الجولة الخاصة", s4_c1: "سقف الجولة (ريال)", s4_c2: "سقف وعاء الأرباح", s4_c3_v: "1–2 سنة", s4_c3: "توزيع ربع سنوي",
-        s5_k_l: "أين يُوظَّف رأس المال", u_1: "الوكلاء والتقنية", u_2: "المبيعات B2B", u_3: "التشغيل والجودة", u_4: "الاحتياطي والحوكمة",
-        s6_k_l: "ضوابط الشراكة والحوكمة",
-        s6_b1: "مضاربة شرعية حقيقية — بدون وعود بعائد مضمون",
-        s6_b2: "تقرير مالي ربع سنوي وقوائم سنوية مراجَعة",
-        s6_b3: "عقد معتمد من محامٍ سعودي قبل أي تحويل",
-        calc_h: "احسب حصتك في 5 ثوانٍ.", calc_p: "حرّك المبلغ واختر المدة والسيناريو — كل شي واضح قدامك.",
-        calc_amt: "مبلغ المشاركة", calc_term: "مدة العقد", t_1: "سنة واحدة", t_2: "سنتان (+معامل)",
-        calc_scen: "السيناريو التشغيلي", sc_1: "متحفظ", sc_2: "أساسي", sc_3: "متفائل",
-        k_share: "حصتك من صافي الربح", k_share_s: "مضاربة مدققة",
-        k_prof: "الأرباح التقديرية", k_tot: "الإجمالي مع رأس المال",
-        calc_disc: "تقديرات استرشادية مبنية على النموذج التشغيلي (صافي ربح مستهدف 750 ألف سنة 1 / 1.45 مليون سنة 2 في الأساسي) وليست عوائد مضمونة.",
-        turn_h: "الدور عليك.", turn_sub: "جولة خاصة ومحدودة — استلم ملف البيتش ديك ومسودة العقد، أو احجز 15 دقيقة مع المؤسس.",
-        turn_btn: "اطلب ملف الجولة الآن",
-        f_name: "الاسم الكامل *", f_phone: "رقم الواتساب *", f_amt: "الشريحة المقترحة", f_term: "المدة",
-        f_ack: "أقرّ بأنها دعوة خاصة غير ملزمة وليست طرحاً عاماً، والأرقام استرشادية غير مضمونة. *",
-        f_pdpl: "أوافق على تواصل RELAY معي بخصوص الجولة وفق نظام PDPL مع حق الإيقاف في أي وقت.",
-        f_sub: "إرسال واستلام الملف عبر واتساب",
-        ft_line: "ريلاي — إحدى علامات MAKE+ODD، 2026 — جدة، السعودية — دعوة خاصة محدودة وليست طرحاً عاماً، والأرقام استرشادية غير مضمونة."
-      },
-      en: {
-        nav_calc: "Simulator", nav_turn: "Your Turn",
-        hero_tag: "PRIVATE PARTNERSHIP — JEDDAH, 2026",
-        hero_h1: "INVEST IN THE ENGINE<br/>OF CREATIVE PRODUCTION<span class=\"hero-bar\" aria-hidden=\"true\"></span>",
-        hero_sub: "1 or 2-year operating profit share in RELAY — from 5,000 to 300,000 SAR.",
-        hm_1: "Quarterly Distributions", hm_2: "Sharia Mudarabah", hero_cta: "Take a Look ↓",
-        s1_k_l: "THREE KSA VERTICALS", s1_v1: "Architecture Studios", s1_v2: "Design Agencies", s1_v3: "Marketing Companies",
-        s2_k_l: "THE RELAY HANDOFF CHAIN", s2_st: "Agents prepare 80% of the work in 48 hours", s2_badge: "YOUR TURN",
-        s3_k_l: "GROSS & NET MARGINS", s3_trad: "Traditional Agency", s3_be: "Operating Break-Even", s3_be_v: "Only 4 active clients",
-        s4_k_l: "PRIVATE ROUND STRUCTURE", s4_c1: "Round Cap (SAR)", s4_c2: "Max Investor Pool", s4_c3_v: "1–2 Yrs", s4_c3: "Quarterly payouts",
-        s5_k_l: "CAPITAL DEPLOYMENT", u_1: "Agents & Tech", u_2: "B2B Growth", u_3: "Delivery & QC", u_4: "Legal & Reserve",
-        s6_k_l: "GOVERNANCE & TRANSPARENCY",
-        s6_b1: "True Sharia Mudarabah — zero guaranteed returns",
-        s6_b2: "Quarterly financial reports & annual CPA review",
-        s6_b3: "Saudi legal review completed before any transfer",
-        calc_h: "SIMULATE YOUR SHARE IN 5 SECONDS.", calc_p: "Slide your ticket, choose term & scenario — instant clarity.",
-        calc_amt: "Participation Amount", calc_term: "Contract Term", t_1: "1 Year", t_2: "2 Years (+Weight)",
-        calc_scen: "Operating Scenario", sc_1: "Conservative", sc_2: "Base", sc_3: "Upside",
-        k_share: "Net Profit Share", k_share_s: "Audited Mudarabah",
-        k_prof: "Illustrative Profit", k_tot: "Total incl. Capital",
-        calc_disc: "Illustrative projections based on target model (Base: 750K Yr 1 / 1.45M Yr 2 net profit). Not guaranteed.",
-        turn_h: "YOUR TURN.", turn_sub: "Invitation-only private round — request the Pitch Deck & draft contract, or book 15 mins with the founder.",
-        turn_btn: "Request the Deck",
-        f_name: "Full Name *", f_phone: "WhatsApp Number *", f_amt: "Indicative Tier", f_term: "Duration",
-        f_ack: "I acknowledge this is a private invitation — not a public offering — and all figures are non-guaranteed. *",
-        f_pdpl: "I consent to RELAY contacting me regarding this round under KSA PDPL, with opt-out anytime.",
-        f_sub: "Send & Continue on WhatsApp",
-        ft_line: "RELAY — A MAKE+ODD brand, 2026 — Jeddah, KSA — Private invitation only; projections are illustrative and non-guaranteed."
+    // Live Act Animations (run cleanly every time an act enters!)
+    let actTimers = [];
+    function clearActTimers() { actTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); actTimers = []; }
+
+    function runAct0() {
+      const f = FIELDS[field];
+      const d = f[lang];
+      const typedEl = document.getElementById("chatTyped");
+      const replyEl = document.getElementById("chatReply");
+      const fileEl = document.getElementById("chatFile");
+      document.getElementById("chatWho").textContent = f.who;
+      document.getElementById("chatReplyTxt").textContent = d.reply;
+      document.getElementById("chatFileName").textContent = f.file;
+
+      replyEl.classList.remove("is-in");
+      fileEl.classList.remove("is-in");
+      if (reducedMotion) {
+        typedEl.textContent = d.msg;
+        replyEl.classList.add("is-in");
+        fileEl.classList.add("is-in");
+        return;
       }
-    };
+      typedEl.textContent = "";
+      let i = 0;
+      const iv = setInterval(() => {
+        i += 2;
+        typedEl.textContent = d.msg.slice(0, i);
+        if (i >= d.msg.length) {
+          clearInterval(iv);
+          actTimers.push(setTimeout(() => replyEl.classList.add("is-in"), 260));
+          actTimers.push(setTimeout(() => fileEl.classList.add("is-in"), 680));
+        }
+      }, 26);
+      actTimers.push(iv);
+    }
 
-    let lang = "ar";
-    let term = 2;
-    let scen = "base";
-    let activeBeat = -1;
-    let smoothP = 0;
+    function runAct1() {
+      const f = FIELDS[field];
+      const d = f[lang];
+      const pctEl = document.getElementById("agPct");
+      const fillEl = document.getElementById("agFill");
+      const stEl = document.getElementById("agStatusTxt");
+      document.getElementById("agProj").textContent = d.proj;
+      document.getElementById("agEta").textContent = f.eta;
 
-    const storyEl = document.getElementById("story");
-    const colEl = document.getElementById("stageCol");
-    const scenes = Array.from(document.querySelectorAll(".scene"));
-    const segs = Array.from(document.querySelectorAll(".seg"));
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const cb2 = document.getElementById("cb2");
+      const cb3 = document.getElementById("cb3");
 
-    function setBeat(idx) {
-      if (idx === activeBeat) return;
-      activeBeat = idx;
-      scenes.forEach((sc, i) => sc.classList.toggle("is-on", i === idx));
-      segs.forEach((sg, i) => {
-        sg.classList.toggle("is-cur", i === idx);
-        sg.classList.toggle("is-done", i < idx);
+      if (reducedMotion) {
+        pctEl.textContent = "100%"; fillEl.style.width = "100%"; stEl.textContent = d.st3;
+        cb3.setAttribute("fill", "#00E1B3"); cb3.removeAttribute("stroke");
+        return;
+      }
+      let p = 12;
+      pctEl.textContent = "12%";
+      fillEl.style.width = "12%";
+      stEl.textContent = d.st1;
+      cb2.classList.add("is-pulse");
+      cb3.setAttribute("fill", "none");
+      cb3.setAttribute("stroke", "#BDBDBF");
+
+      const iv = setInterval(() => {
+        p = Math.min(100, p + 4);
+        pctEl.textContent = p + "%";
+        fillEl.style.width = p + "%";
+        if (p >= 45 && p < 92) stEl.textContent = d.st2;
+        if (p >= 100) {
+          clearInterval(iv);
+          cb2.classList.remove("is-pulse");
+          cb3.setAttribute("fill", "#00E1B3");
+          cb3.removeAttribute("stroke");
+          stEl.textContent = d.st3;
+        }
+      }, 55);
+      actTimers.push(iv);
+    }
+
+    function runAct2() {
+      const cur = document.getElementById("teamCursor");
+      const tileB = document.getElementById("tileB");
+      const btn = document.getElementById("approveBtn");
+      const line = document.getElementById("decLine");
+      btn.textContent = lang === "ar" ? "اعتماد" : "Approve";
+      line.textContent = lang === "ar" ? "اختر التوجه المناسب للاستكمال" : "Pick direction to proceed";
+      tileB.classList.remove("is-picked");
+      btn.classList.remove("is-ok");
+      cur.className = "team-cursor";
+
+      if (reducedMotion) {
+        tileB.classList.add("is-picked");
+        btn.classList.add("is-ok");
+        btn.textContent = lang === "ar" ? "اعتمدت ✓" : "Approved ✓";
+        return;
+      }
+      actTimers.push(setTimeout(() => { cur.classList.add("is-vis"); }, 120));
+      actTimers.push(setTimeout(() => { cur.classList.add("at-b"); }, 350));
+      actTimers.push(setTimeout(() => { cur.classList.add("at-click"); tileB.classList.add("is-picked"); }, 1250));
+      actTimers.push(setTimeout(() => { cur.classList.remove("at-click"); cur.classList.add("at-approve"); }, 1650));
+      actTimers.push(setTimeout(() => {
+        btn.classList.add("is-ok");
+        btn.textContent = lang === "ar" ? "اعتمدت ✓" : "Approved ✓";
+        line.textContent = lang === "ar" ? "تم اختيار OPTION B — جاري التصدير النهائي" : "OPTION B selected — finalizing delivery";
+      }, 2400));
+    }
+
+    function runAct3() {
+      const rFill = document.getElementById("barRelayFill");
+      const tFill = document.getElementById("barTradFill");
+      const rPct = document.getElementById("barRelayPct");
+      const tPct = document.getElementById("barTradPct");
+      if (reducedMotion) {
+        rFill.style.width = "71%"; tFill.style.width = "38%";
+        rPct.textContent = "71%"; tPct.textContent = "38%";
+        return;
+      }
+      rFill.style.width = "0%"; tFill.style.width = "0%";
+      rPct.textContent = "0%"; tPct.textContent = "0%";
+      actTimers.push(setTimeout(() => {
+        rFill.style.width = "71%";
+        tFill.style.width = "38%";
+        let k = 0;
+        const iv = setInterval(() => {
+          k += 3;
+          rPct.textContent = Math.min(71, k) + "%";
+          tPct.textContent = Math.min(38, Math.round(k * 38 / 71)) + "%";
+          if (k >= 71) clearInterval(iv);
+        }, 28);
+        actTimers.push(iv);
+      }, 120));
+    }
+
+    function showAct(idx, force) {
+      if (idx === activeAct && !force) return;
+      activeAct = idx;
+      clearActTimers();
+      document.querySelectorAll(".scene").forEach((s, i) => s.classList.toggle("is-show", i === idx));
+      document.querySelectorAll(".seg").forEach((s, i) => {
+        s.classList.toggle("is-on", i === idx);
+        s.classList.toggle("is-done", i < idx);
       });
+      const m = ACT_META[lang][idx];
+      const f = FIELDS[field][lang];
+      document.getElementById("capEye").textContent = m.eye;
+      document.getElementById("capTitle").innerHTML = m.title;
+      document.getElementById("capSub").textContent = [f.sub0, f.sub1, f.sub2, f.sub3][idx];
 
-      const b = BEATS[lang][idx];
-      const eyeEl = document.getElementById("capEye");
-      eyeEl.textContent = b.eye;
-      eyeEl.classList.toggle("is-tq", b.tq);
-      document.getElementById("capH").innerHTML = b.h;
-      document.getElementById("capP").textContent = b.p;
-
-      // Smoothly match stage column height so caption gap stays fixed (24px / 20px)
-      if (!reducedMotion && scenes[idx]) {
-        colEl.style.height = scenes[idx].offsetHeight + "px";
-      }
-
-      // Trigger subtle bar animations when entering beats 2 & 4
-      document.getElementById("barRelay").style.width = idx === 2 ? "71%" : "0%";
-      document.getElementById("barTrad").style.width  = idx === 2 ? "38%" : "0%";
-      document.getElementById("u1").style.width = idx === 4 ? "35%" : "0%";
-      document.getElementById("u2").style.width = idx === 4 ? "30%" : "0%";
-      document.getElementById("u3").style.width = idx === 4 ? "20%" : "0%";
-      document.getElementById("u4").style.width = idx === 4 ? "15%" : "0%";
+      if (idx === 0) runAct0();
+      else if (idx === 1) runAct1();
+      else if (idx === 2) runAct2();
+      else runAct3();
     }
 
-    // Damped scroll loop (same smooth feel as RELAY site3.py)
-    function tick() {
-      if (!reducedMotion) {
-        const rect = storyEl.getBoundingClientRect();
-        const span = Math.max(1, storyEl.offsetHeight - window.innerHeight);
-        const raw = Math.min(1, Math.max(0, -rect.top / span));
-        smoothP += (raw - smoothP) * 0.16;
-        const idx = Math.min(5, Math.floor(smoothP * 6));
-        setBeat(idx);
-      }
-      requestAnimationFrame(tick);
+    // Damped scroll-driven act progression
+    const storyEl = document.getElementById("story");
+    function onScroll() {
+      const rect = storyEl.getBoundingClientRect();
+      const total = storyEl.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const p = Math.max(0, Math.min(0.999, -rect.top / total));
+      const idx = Math.min(3, Math.floor(p * 4));
+      showAct(idx, false);
     }
+    window.addEventListener("scroll", onScroll, { passive: true });
 
-    segs.forEach(btn => {
+    // Clickable step pills smoothly scroll to that act
+    document.querySelectorAll(".seg").forEach(btn => {
       btn.addEventListener("click", () => {
-        const i = Number(btn.dataset.go);
-        const span = storyEl.offsetHeight - window.innerHeight;
-        const targetY = storyEl.offsetTop + ((i + 0.35) / 6) * span;
+        const idx = Number(btn.dataset.jump);
+        const total = storyEl.offsetHeight - window.innerHeight;
+        const targetY = storyEl.offsetTop + (idx + 0.15) * (total / 4);
         window.scrollTo({ top: targetY, behavior: "smooth" });
+        showAct(idx, true);
       });
     });
 
-    // Calculator
-    const PROFITS = { cons: { y1: 400000, y2: 750000 }, base: { y1: 750000, y2: 1450000 }, up: { y1: 1250000, y2: 2300000 } };
-    const fmt = n => Math.round(n).toLocaleString("en-US");
+    // Picker buttons
+    document.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        field = btn.dataset.f;
+        document.querySelectorAll(".opt-btn").forEach(b => b.classList.toggle("is-on", b === btn));
+        showAct(activeAct < 0 ? 0 : activeAct, true);
+      });
+    });
+
+    // ── BALANCED 40% HIGH-GROWTH PROFIT SIMULATOR + ANIMATED NUMBER TICKER + QUARTERLY CHART ──
+    const PROFITS = {
+      cons: { y1: 750000,  y2: 1300000 },
+      base: { y1: 1350000, y2: 2450000 },
+      up:   { y1: 2000000, y2: 3600000 }
+    };
+    let animProfit = 119700, animTotal = 169700, rafId = null;
+
+    function getTier(amt) {
+      if (amt >= 150000) return { ar: "شريك استراتيجي — Anchor", en: "Anchor Partner", r1: 0.60, r2: 0.67, govAr: "مقعد استشاري + ROFR", govEn: "Observer Seat + ROFR" };
+      if (amt >= 50000)  return { ar: "شريك نامي — Growth", en: "Growth Partner", r1: 0.55, r2: 0.63, govAr: "تقرير ربع سنوي + مراجعة نصف سنوية", govEn: "Quarterly + Semi-Annual Review" };
+      return { ar: "شريك داعم — Catalyst", en: "Catalyst Partner", r1: 0.50, r2: 0.58, govAr: "تقرير مالي وتشغيلي ربع سنوي", govEn: "Quarterly Financial Report" };
+    }
+
+    function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+    function fmtK(n) { return n >= 1000 ? (n / 1000).toFixed(n >= 10000 ? 0 : 1) + "K" : Math.round(n); }
 
     function updateCalc() {
-      const amt = Number(document.getElementById("amtSlider").value);
-      const t = amt >= 150000
-        ? { ar: "الشريك الاستراتيجي — Anchor", en: "Anchor Partner", r1: 0.50, r2: 0.58, gAr: "مقعد استشاري + ROFR", gEn: "Observer Seat + ROFR" }
-        : amt >= 50000
-        ? { ar: "الشريك النامي — Growth", en: "Growth Partner", r1: 0.45, r2: 0.52, gAr: "تقرير ربع سنوي + مراجعة نصف سنوية", gEn: "Quarterly Report + Founder Review" }
-        : { ar: "الشريك الداعم — Catalyst", en: "Catalyst Partner", r1: 0.40, r2: 0.48, gAr: "تقرير مالي وتشغيلي ربع سنوي", gEn: "Quarterly Financial Report" };
-
-      const share = (amt / 10000) * (term === 1 ? t.r1 : t.r2);
-      const pool = term === 1 ? PROFITS[scen].y1 : (PROFITS[scen].y1 + PROFITS[scen].y2);
-      const prof = pool * (share / 100);
-      const roi = (prof / amt) * 100;
-      const qAvg = prof / (term === 1 ? 3 : 7);
+      const amt = Number(document.getElementById("amtRange").value);
+      const t = getTier(amt);
+      const rawShare = (amt / 10000) * (term === 1 ? t.r1 : t.r2);
+      const sharePct = Math.min(20.0, rawShare); // hard cap 20% at 300K (40% pool at 600K)
+      const sc = PROFITS[scen];
+      const y1Share = sc.y1 * (sharePct / 100);
+      const y2Share = sc.y2 * (sharePct / 100);
+      const targetProfit = term === 1 ? y1Share : (y1Share + y2Share);
+      const targetTotal = amt + targetProfit;
+      const roi = (targetProfit / amt) * 100;
 
       document.getElementById("amtVal").textContent = fmt(amt) + " SAR";
       document.getElementById("outTier").textContent = lang === "ar" ? t.ar : t.en;
-      document.getElementById("outGov").textContent = lang === "ar" ? t.gAr : t.gEn;
-      document.getElementById("outShare").textContent = share.toFixed(2) + "%";
-      document.getElementById("outProf").textContent = fmt(prof) + " SAR";
-      document.getElementById("outTot").textContent = fmt(amt + prof) + " SAR";
+      document.getElementById("outShare").textContent = sharePct.toFixed(2) + "%";
+      document.getElementById("outGov").textContent = lang === "ar" ? t.govAr : t.govEn;
       document.getElementById("outRoi").textContent = lang === "ar"
-        ? `+${roi.toFixed(1)}% خلال ${term === 1 ? "سنة" : "سنتين"}`
-        : `+${roi.toFixed(1)}% over ${term === 1 ? "1 yr" : "2 yrs"}`;
-      document.getElementById("outQ").textContent = `~${fmt(qAvg)} SAR / ${lang === "ar" ? "ربع سنوي" : "qtr"}`;
+        ? `${roi.toFixed(0)}% تقديري ${term === 1 ? "خلال سنة" : "خلال سنتين"}`
+        : `${roi.toFixed(0)}% illustrative over ${term === 1 ? "1 yr" : "2 yrs"}`;
+      document.getElementById("qCount").textContent = term === 1 ? "3 QUARTERS" : "7 QUARTERS";
 
-      document.querySelectorAll(".pill-btn").forEach(p => p.classList.toggle("active", Number(p.dataset.amt) === amt));
+      document.querySelectorAll(".pill").forEach(p => p.classList.toggle("is-on", Number(p.dataset.a) === amt));
+
+      // Smooth rolling number ticker
+      if (rafId) cancelAnimationFrame(rafId);
+      const startP = animProfit, startT = animTotal, t0 = performance.now();
+      function tick(now) {
+        const k = reducedMotion ? 1 : Math.min(1, (now - t0) / 360);
+        const ease = 1 - Math.pow(1 - k, 3);
+        animProfit = startP + (targetProfit - startP) * ease;
+        animTotal = startT + (targetTotal - startT) * ease;
+        document.getElementById("outProfit").textContent = fmt(animProfit) + " SAR";
+        document.getElementById("outTotal").textContent = fmt(animTotal) + " SAR";
+        if (k < 1) rafId = requestAnimationFrame(tick);
+      }
+      rafId = requestAnimationFrame(tick);
+
+      // Update animated quarterly payout bars (Q2..Q4 for Y1 ramp, Q5..Q8 for Y2 ramp)
+      const qVals = [
+        y1Share * 0.24, y1Share * 0.34, y1Share * 0.42,
+        y2Share * 0.21, y2Share * 0.24, y2Share * 0.26, y2Share * 0.29
+      ];
+      const activeCount = term === 1 ? 3 : 7;
+      const maxQ = Math.max(...qVals.slice(0, activeCount));
+      document.querySelectorAll("#qBars .qbar-col").forEach((col, i) => {
+        const on = i < activeCount;
+        col.classList.toggle("is-off", !on);
+        const stick = col.querySelector(".qbar-stick");
+        const val = col.querySelector(".qbar-val");
+        if (on) {
+          stick.style.height = Math.max(22, Math.round((qVals[i] / maxQ) * 100)) + "%";
+          val.textContent = fmtK(qVals[i]);
+        } else {
+          val.textContent = "—";
+        }
+      });
+
+      // Sync form default tier
+      const sel = document.getElementById("fTier");
+      if (amt >= 150000) sel.selectedIndex = 2;
+      else if (amt >= 50000) sel.selectedIndex = 1;
+      else sel.selectedIndex = 0;
+      document.getElementById("fTerm").selectedIndex = term === 2 ? 0 : 1;
     }
 
-    document.getElementById("amtSlider").addEventListener("input", updateCalc);
-    document.querySelectorAll(".pill-btn").forEach(p => p.addEventListener("click", () => { document.getElementById("amtSlider").value = p.dataset.amt; updateCalc(); }));
-    document.querySelectorAll("#termBar .tg-opt").forEach(b => b.addEventListener("click", () => {
-      term = Number(b.dataset.term);
-      document.querySelectorAll("#termBar .tg-opt").forEach(x => x.classList.toggle("active", x === b));
+    document.getElementById("amtRange").addEventListener("input", updateCalc);
+    document.querySelectorAll(".pill").forEach(p => p.addEventListener("click", () => { document.getElementById("amtRange").value = p.dataset.a; updateCalc(); }));
+    document.querySelectorAll("#termTogs .tog-btn").forEach(b => b.addEventListener("click", () => {
+      term = Number(b.dataset.t);
+      document.querySelectorAll("#termTogs .tog-btn").forEach(x => x.classList.toggle("is-on", x === b));
       updateCalc();
     }));
-    document.querySelectorAll("#scenBar .tg-opt").forEach(b => b.addEventListener("click", () => {
-      scen = b.dataset.scen;
-      document.querySelectorAll("#scenBar .tg-opt").forEach(x => x.classList.toggle("active", x === b));
+    document.querySelectorAll("#scenTogs .tog-btn").forEach(b => b.addEventListener("click", () => {
+      scen = b.dataset.s;
+      document.querySelectorAll("#scenTogs .tog-btn").forEach(x => x.classList.toggle("is-on", x === b));
       updateCalc();
     }));
 
-    // In-place Form Reveal (exact RELAY site pattern)
-    document.getElementById("openFormBtn").addEventListener("click", () => {
-      const wrap = document.getElementById("formWrap");
-      wrap.classList.add("open");
-      document.getElementById("openFormBtn").style.display = "none";
-      document.getElementById("fName").focus();
-    });
-
-    document.getElementById("invForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const msg = document.getElementById("fMsg");
-      const name = document.getElementById("fName").value.trim();
-      const phone = document.getElementById("fPhone").value.trim();
-      const amt = document.getElementById("fAmt").value;
-      const tm = document.getElementById("fTerm").value;
-      const ack = document.getElementById("fAck").checked;
-      const pdpl = document.getElementById("fPdpl").checked;
-      if (!name || !phone || !ack) {
-        msg.className = "f-msg show";
-        msg.textContent = lang === "ar" ? "يرجى تعبئة الاسم والواتساب والموافقة على الإقرار." : "Please fill name, WhatsApp, and acknowledgment.";
-        return;
+    // Bilingual dictionary
+    const I18N = {
+      ar: {
+        nav_calc: "الحاسبة", nav_turn: "الدور عليك",
+        hero_tag: "دعوة شراكة خاصة — جدة، 2026", hero_prefix: "استثمر في محرّك",
+        hero_sub: "مشاركة بالأرباح التشغيلية في RELAY لمدة سنة أو سنتين — من 5,000 إلى 300,000 ريال.",
+        hm_1: "سقف الجولة", hm_2: "وعاء أرباح المستثمرين", hm_3: "توزيع ربع سنوي", hero_cta: "خذ نظرة ↓",
+        pick_h: "اختر المجال، وشوف الأرباح كيف تنبني.", f_arch: "مكتب معماري", f_id: "وكالة تصميم", f_mkt: "شركة تسويق",
+        dec_turn: "دورك — قرار فريق العميل", ec_r_lbl: "هامش RELAY الإجمالي (أنظمة وكلاء)", ec_t_lbl: "الوكالة التقليدية (توظيف)",
+        ek_1: "نقطة التعادل", ek_2: "صافي السنة 1", ek_3: "صافي السنة 2",
+        c_h: "احسب حصتك من الأرباح.", c_p: "حرّك المبلغ واختر المدة والسيناريو — شوف توزيعاتك الربع سنوية تتحدث مباشرة قدامك.",
+        c_amt: "مبلغ المشاركة (رأس مال المضاربة)", c_term: "مدة العقد الاستثماري", t_1: "سنة واحدة (12 شهراً)", t_1s: "3 دفعات أرباح",
+        t_2: "سنتان (24 شهراً)", t_2s: "معامل ربح أعلى", c_scen: "سيناريو صافي أرباح RELAY (سنة 1 / سنة 2)",
+        s_c: "متحفظ", s_b: "أساسي مستهدف", s_u: "متفائل", o_prof: "الأرباح التقديرية", o_tot: "الإجمالي مع رأس المال",
+        q_lbl: "التوزيعات الربع سنوية التقديرية (بعد ربع التأسيس Q1)",
+        c_note: "توقعات استرشادية غير مضمونة مبنية على خطة التشغيل المستهدفة. التوزيع الفعلي من صافي الربح المدقق فقط وفق أحكام المضاربة الشرعية.",
+        u1: "هندسة الوكلاء (210K)", u2: "مبيعات B2B جدة والرياض (180K)", u3: "التشغيل والجودة (120K)", u4: "احتياطي وحوكمة (90K)",
+        tp1: "سقف وعاء الجولة 40% كحد أقصى", tp2: "قوائم مالية مراجَعة عبر محاسب قانوني", tp3: "عقد مضاربة يُعتمد من محامٍ سعودي قبل التوقيع",
+        tn_h: "الدور عليك.", tn_p: "الجولة مقتصرة على دائرة خاصة محدودة. سجّل بياناتك لتصلك نسخة البيتش ديك ومسودة العقد فوراً، أو نرتب جلسة 15 دقيقة مع المؤسس.",
+        tm_loc: "جدة، المملكة العربية السعودية", fl_n: "الاسم الكامل *", fl_p: "الجوال (واتساب) *", fl_a: "الشريحة المقترحة", fl_t: "المدة",
+        fl_ack: "أقرّ بأن هذه الصفحة دعوة خاصة استكشافية وليست طرحاً عاماً، وأن الأرقام المعروضة توقعات استرشادية غير مضمونة. *",
+        fl_pdpl: "أوافق على تواصل RELAY معي عبر الواتساب بخصوص هذه الجولة وفق نظام حماية البيانات الشخصية السعودي (PDPL).",
+        fl_btn: "طلب البيتش ديك ومسودة العقد",
+        ft_b: "ريلاي — إحدى علامات MAKE+ODD، 2026 — جدة، المملكة العربية السعودية",
+        ft_l: "إفصاح: دعوة استكشافية خاصة لدائرة محدودة وليست طرحاً عاماً لأوراق مالية ولا وعداً بعائد مضمون. تخضع أي شراكة لتعاقد خطي مباشر معتمد قانونياً في المملكة."
+      },
+      en: {
+        nav_calc: "Simulator", nav_turn: "Your Turn",
+        hero_tag: "PRIVATE PARTNERSHIP — JEDDAH, 2026", hero_prefix: "INVEST IN THE ENGINE OF",
+        hero_sub: "Operating profit-share in RELAY for 1 or 2 years — 5,000 to 300,000 SAR.",
+        hm_1: "Round Cap", hm_2: "Investor Profit Pool", hm_3: "Quarterly Payouts", hero_cta: "Take a Look ↓",
+        pick_h: "PICK A FIELD. WATCH THE MODEL WORK.", f_arch: "Architecture", f_id: "Design Agency", f_mkt: "Marketing",
+        dec_turn: "YOUR TURN — CLIENT DECISION", ec_r_lbl: "RELAY Gross Margin (Agent Systems)", ec_t_lbl: "Traditional Agency (Headcount)",
+        ek_1: "Break-Even", ek_2: "Year 1 Net", ek_3: "Year 2 Net",
+        c_h: "SIMULATE YOUR PROFIT SHARE.", c_p: "Adjust ticket size, duration, and scenario — watch quarterly distributions update live.",
+        c_amt: "Capital Participation (SAR)", c_term: "Contract Duration", t_1: "1 Year (12 Months)", t_1s: "3 payouts",
+        t_2: "2 Years (24 Months)", t_2s: "Higher profit weight", c_scen: "RELAY Target Net Profit (Yr 1 / Yr 2)",
+        s_c: "Conservative", s_b: "Base Target", s_u: "Upside", o_prof: "Illustrative Profit", o_tot: "Total with Capital",
+        q_lbl: "Illustrative Quarterly Payouts (after Q1 setup)",
+        c_note: "Illustrative projections only — not guaranteed returns. Actual distributions come strictly from audited net operating profit under Mudarabah terms.",
+        u1: "Agent Engineering (210K)", u2: "B2B Sales KSA (180K)", u3: "Ops & Human QC (120K)", u4: "Reserve & Legal (90K)",
+        tp1: "40% Hard Investor Pool Cap", tp2: "Audited Annual Financial Statements", tp3: "Saudi Legal Counsel Review Before Signing",
+        tn_h: "YOUR TURN.", tn_p: "Limited private circle. Submit your details to receive the full Pitch Deck and draft contract, or schedule a 15-minute call with the founder.",
+        tm_loc: "Jeddah, Saudi Arabia", fl_n: "Full Name *", fl_p: "WhatsApp / Mobile *", fl_a: "Indicative Tier", fl_t: "Duration",
+        fl_ack: "I acknowledge this is a private exploratory invitation — not a public offering — and all figures are illustrative and non-guaranteed. *",
+        fl_pdpl: "I consent to RELAY contacting me via WhatsApp regarding this round under Saudi PDPL.",
+        fl_btn: "Request Pitch Deck & Draft Contract",
+        ft_b: "RELAY — A MAKE+ODD brand, 2026 — Jeddah, Saudi Arabia",
+        ft_l: "Disclosure: Private exploratory invitation for a limited circle. Not a public securities offering or guaranteed return. Subject to formal written agreements reviewed by Saudi legal counsel."
       }
-      const ref = "RLY-" + Math.floor(100000 + Math.random() * 900000);
-      try {
-        if (location.protocol.startsWith("http")) {
-          await fetch("/api/inquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ref, name, phone, amount: amt, term: tm, pdplConsent: pdpl }) });
-        }
-      } catch (_) {}
-      const wa = `https://wa.me/966568015654?text=${encodeURIComponent(`السلام عليكم فريق RELAY،\nطلب ملف الجولة الخاصة (${ref})\nالاسم: ${name}\nالشريحة: ${amt}\nالمدة: ${tm}`)}`;
-      msg.className = "f-msg show";
-      msg.innerHTML = lang === "ar"
-        ? `<strong>تم تسجيل طلبك — مرجع <span class="mono">${ref}</span></strong><br/><a href="${wa}" target="_blank" rel="noopener" style="color:var(--tq);font-weight:700;display:inline-block;margin-top:8px;">اضغط هنا للمتابعة المباشرة عبر واتساب RELAY ←</a>`
-        : `<strong>Request logged — Ref <span class="mono">${ref}</span></strong><br/><a href="${wa}" target="_blank" rel="noopener" style="color:var(--tq);font-weight:700;display:inline-block;margin-top:8px;">Continue on RELAY WhatsApp →</a>`;
-    });
+    };
 
-    // Bilingual Toggle
     document.getElementById("langBtn").addEventListener("click", () => {
       lang = lang === "ar" ? "en" : "ar";
       document.documentElement.lang = lang;
       document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
       document.getElementById("langBtn").textContent = lang === "ar" ? "EN" : "عربي";
       const d = I18N[lang];
-      document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (d[k]) el.textContent = d[k]; });
-      document.querySelectorAll("[data-i18n-html]").forEach(el => { const k = el.getAttribute("data-i18n-html"); if (d[k]) el.innerHTML = d[k]; });
-      const prev = activeBeat; activeBeat = -1; setBeat(Math.max(0, prev));
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
+      });
+      document.getElementById("ekBe").textContent = lang === "ar" ? "3 عملاء" : "3 Clients";
+      clearTimeout(hwTimer); hwChar = 0; hwDel = false; runHeroType();
+      showAct(activeAct < 0 ? 0 : activeAct, true);
       updateCalc();
     });
 
+    // Form submit -> WhatsApp direct handoff
+    document.getElementById("invForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fName").value.trim();
+      const phone = document.getElementById("fPhone").value.trim();
+      const tier = document.getElementById("fTier").value;
+      const dur = document.getElementById("fTerm").value;
+      const ack = document.getElementById("fAck").checked;
+      const msg = document.getElementById("fMsg");
+
+      if (!name || !phone || !ack) {
+        msg.className = "f-msg is-on";
+        msg.textContent = lang === "ar"
+          ? "يرجى إدخال الاسم ورقم الجوال والموافقة على الإقرار."
+          : "Please enter your name, mobile, and check the acknowledgment.";
+        return;
+      }
+      const ref = "RLY-" + Math.floor(100000 + Math.random() * 900000);
+      const waText = encodeURIComponent(`السلام عليكم فريق RELAY،\nسجّلت اهتمامي بالجولة الخاصة (مرجع: ${ref})\nالاسم: ${name}\nالشريحة: ${tier}\nالمدة: ${dur}`);
+      const waUrl = `https://wa.me/966568015654?text=${waText}`;
+      msg.className = "f-msg is-on";
+      msg.innerHTML = lang === "ar"
+        ? `<strong>تم تجهيز طلبك — مرجع <span class="mono">${ref}</span></strong><br/>اضغط أدناه لفتح محادثة واتساب مباشرة واستلام ملف العرض ومسودة العقد:<br/><a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">متابعة عبر واتساب RELAY</a>`
+        : `<strong>Request ready — Ref <span class="mono">${ref}</span></strong><br/>Continue directly on WhatsApp to receive the Pitch Deck & draft contract:<br/><a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">Continue on RELAY WhatsApp</a>`;
+    });
+
     // Init
-    window.addEventListener("load", () => { setBeat(0); updateCalc(); tick(); });
-    window.addEventListener("resize", () => { if (!reducedMotion && scenes[activeBeat]) colEl.style.height = scenes[activeBeat].offsetHeight + "px"; });
-    setBeat(0);
+    runHeroType();
+    showAct(0, true);
     updateCalc();
   </script>
 </body>
