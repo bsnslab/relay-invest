@@ -36,7 +36,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; overflow-x: clip; background: var(--ink); }
+    html { scroll-behavior: smooth; background: var(--ink); }
     body {
       font-family: var(--body-ar);
       background: var(--ink);
@@ -44,17 +44,17 @@
       line-height: 1.65;
       font-size: 16px;
       -webkit-font-smoothing: antialiased;
-      overflow-x: clip;
       width: 100%;
     }
+    .hero, .calc-sec, .turn-sec, footer { overflow-x: clip; }
     html[lang="en"] body { font-family: var(--body-en); }
     .num, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
     bdi, .ltr { direction: ltr; unicode-bidi: isolate; }
     :focus-visible { outline: 2px solid var(--tq); outline-offset: 3px; }
     h1, h2 { font-family: var(--disp-ar); font-weight: 700; text-wrap: balance; }
-    html[lang="en"] h1, html[lang="en"] h2 { font-family: var(--disp-en); text-transform: uppercase; letter-spacing: 0.02em; }
+    html[lang="en"] h1, html[lang="en"] h2, html[lang="en"] .cap-title { font-family: var(--disp-en); text-transform: uppercase; letter-spacing: 0.02em; }
 
-    /* Header */
+    /* Header (mix-blend-mode: difference like real RELAY site) */
     .hd {
       position: fixed;
       top: 0;
@@ -104,9 +104,9 @@
     .bar-pill.pg { background: var(--pg); }
     .wrap { width: 100%; max-width: 980px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
 
-    /* ── 1. HERO (Crystal Clear in 5 Seconds) ── */
+    /* ── 1. HERO (100svh · Apple-clean · Crystal clear in 5 seconds) ── */
     .hero {
-      min-height: 94svh;
+      min-height: 100svh;
       background: var(--ink);
       color: var(--smoke);
       display: flex;
@@ -114,7 +114,7 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 104px clamp(20px, 5vw, 40px) 64px;
+      padding: 96px clamp(20px, 5vw, 40px) 64px;
     }
     .hero-inner {
       max-width: 780px;
@@ -154,7 +154,6 @@
       line-height: 1.72;
     }
 
-    /* Quick 3-number executive strip */
     .hero-nums {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -205,78 +204,188 @@
     }
     .btn-out:hover { border-color: var(--silver); }
 
-    /* ── 2. WHAT IS RELAY? (3 Simple Live Cards — Understood in 10 Seconds) ── */
-    .what-sec {
+    /* ── 2. PINNED 3-ACT CINEMATIC SCROLL STORY (Same Ultra-Simple Content, Live Motion!) ── */
+    .story {
+      position: relative;
+      height: 330vh;
       background: var(--ink);
       border-top: 1px solid var(--hair-dark);
-      padding: clamp(64px, 8vw, 96px) 0;
     }
-    .sec-head { text-align: center; margin-bottom: 40px; }
-    .sec-head h2 { font-size: clamp(28px, 3.8vw, 44px); line-height: 1.22; margin-bottom: 10px; }
-    .sec-head p { font-size: 16px; color: var(--silver); max-width: 52ch; margin-inline: auto; }
-
-    /* Live Rising Signal Animation Strip */
-    .signal-strip {
-      background: var(--card-dark);
-      border: 1px solid var(--hair-dark);
-      border-radius: 18px;
-      padding: 22px 24px;
-      margin-bottom: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 18px;
-    }
-    .signal-text { display: flex; flex-direction: column; gap: 4px; }
-    .signal-text strong { font-size: 16px; color: var(--smoke); }
-    .signal-text span { font-size: 13.5px; color: var(--tq); font-weight: 600; }
-    .signal-bars { direction: ltr; display: flex; align-items: flex-end; gap: 8px; }
-    .sbar {
-      width: 44px;
-      height: 12px;
-      border-radius: 999px;
-      background: #2A2A32;
-      transition: background 0.35s, transform 0.35s;
-    }
-    .sbar.is-done { background: var(--gray); }
-    .sbar.is-lit { background: var(--tq); transform: translateY(-4px); }
-
-    .steps-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-    .step-card {
-      background: var(--card-dark);
-      border: 1px solid var(--hair-dark);
-      border-radius: 18px;
-      padding: 28px 24px;
+    .sticky {
+      position: sticky;
+      top: 0;
+      height: 100svh;
       display: flex;
       flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 76px clamp(16px, 4vw, 40px) 28px;
+      overflow: hidden;
+    }
+    .stage {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px; /* Fixed RELAY caption gap */
+    }
+    .visual-col {
+      width: 100%;
+      position: relative;
+      min-height: 330px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+      pointer-events: none;
+      transition: opacity 0.42s cubic-bezier(0.22,1,0.36,1), transform 0.42s cubic-bezier(0.22,1,0.36,1);
+    }
+    .scene.is-show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Act 01: Live B2B Monthly Retainers Sliding In */
+    .deal-feed { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+    .deal-row {
+      background: var(--card-dark);
+      border: 1px solid var(--hair-dark);
+      border-radius: 14px;
+      padding: 13px 16px;
+      display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.36s, transform 0.36s;
+    }
+    .deal-row.is-in { opacity: 1; transform: translateY(0); }
+    .deal-row strong { display: block; font-size: 14px; color: var(--smoke); }
+    .deal-row small { font-size: 12px; color: var(--gray); }
+    .deal-amt { text-align: end; direction: ltr; }
+    .deal-amt strong { color: var(--smoke); font-family: var(--mono); font-size: 14px; }
+    .deal-amt small { color: var(--tq); font-family: var(--mono); font-size: 11.5px; }
+    .be-pill {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--card-dark-2);
+      border: 1px solid var(--tq);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--tq);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s, transform 0.4s;
+    }
+    .be-pill.is-in { opacity: 1; transform: translateY(0); }
+
+    /* Act 02: Live Sweeping 71% Margin Bar + Target Net Profit */
+    .econ-card {
+      background: var(--card-dark);
+      border: 1px solid var(--hair-dark);
+      border-radius: 18px;
+      padding: 24px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
       gap: 16px;
     }
-    .step-card.is-hi { border-color: var(--tq); }
-    .step-num { font-family: var(--mono); font-size: 12px; color: var(--tq); font-weight: 600; }
-    .step-card h3 { font-family: var(--disp-ar); font-size: 21px; line-height: 1.35; color: var(--smoke); }
-    .step-card p { font-size: 14.5px; color: var(--silver); line-height: 1.7; }
-    .step-foot {
+    .ebar-item { display: flex; flex-direction: column; gap: 6px; }
+    .ebar-head { display: flex; justify-content: space-between; font-size: 13.5px; }
+    .ebar-track { height: 11px; border-radius: 999px; background: #23232C; overflow: hidden; }
+    .ebar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.55s cubic-bezier(0.22,1,0.36,1); }
+    .econ-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
       border-top: 1px solid var(--hair-dark);
-      padding-top: 12px;
-      font-family: var(--mono);
-      font-size: 12.5px;
-      color: var(--gray);
+      padding-top: 16px;
     }
-    .step-card.is-hi .step-foot { color: var(--tq); }
+    .ekpi { background: var(--ink); border: 1px solid var(--hair-dark); border-radius: 12px; padding: 12px 10px; text-align: center; }
+    .ekpi span { display: block; font-size: 11px; color: var(--gray); margin-bottom: 4px; }
+    .ekpi strong { font-size: 18px; font-weight: 700; color: var(--smoke); }
+    .ekpi.hi strong { color: var(--tq); }
 
-    /* ── 3. ULTRA-SIMPLE CALCULATOR ("YOU PAY X -> TARGET PROFIT Y") ── */
+    /* Act 03: Live Annual Payout Ticker + Rising RELAY Bar Chain */
+    .payout-card {
+      background: var(--card-dark);
+      border: 1px solid var(--hair-dark);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+    }
+    .pay-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .pay-lbl { font-size: 12.5px; color: var(--silver); }
+    .pay-big { font-family: var(--mono); font-size: clamp(26px, 3.2vw, 36px); font-weight: 700; color: var(--tq); direction: ltr; unicode-bidi: isolate; display: inline-block; }
+    .ag-chain { direction: ltr; display: flex; justify-content: center; padding-block: 4px; }
+    .ag-chain svg { width: 100%; max-width: 440px; height: auto; display: block; }
+    .chain-bar { transition: fill 0.35s, stroke 0.35s, opacity 0.35s; }
+    .chain-bar.is-pulse { animation: barPulse 1s ease-in-out infinite; }
+    @keyframes barPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+    .pay-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      border-top: 1px solid var(--hair-dark);
+      padding-top: 14px;
+    }
+    .pstat { background: var(--ink); border: 1px solid var(--hair-dark); border-radius: 10px; padding: 10px 12px; }
+    .pstat span { display: block; font-size: 11px; color: var(--gray); }
+    .pstat strong { font-size: 15px; color: var(--smoke); }
+
+    /* Subtitle Captions + 3 Clickable Step Pills */
+    .caps {
+      width: 100%;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .cap-eyebrow { font-family: var(--mono); font-size: 12px; color: var(--gray); }
+    .cap-title { font-family: var(--disp-ar); font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.28; color: var(--smoke); }
+    .cap-title em { font-style: normal; color: var(--tq); }
+    .cap-sub { font-size: 14.5px; color: var(--silver); max-width: 46ch; }
+    .segs { display: flex; gap: 8px; margin-top: 10px; direction: ltr; }
+    .seg {
+      width: 36px;
+      height: 7px;
+      border-radius: 999px;
+      background: #2A2A32;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: background 0.25s, width 0.25s;
+    }
+    .seg.is-done { background: var(--gray); }
+    .seg.is-on { background: var(--tq); width: 56px; }
+
+    /* ── 3. ULTRA-SIMPLE CALCULATOR ("YOU PAY X -> YOU GET Y") ── */
     .calc-sec {
       background: var(--smoke);
       color: var(--ink);
       padding: clamp(72px, 9vw, 108px) 0;
     }
-    .calc-sec .sec-head p { color: var(--caption); }
+    .sec-head { text-align: center; margin-bottom: 40px; }
+    .sec-head h2 { font-size: clamp(28px, 3.8vw, 44px); line-height: 1.22; margin-bottom: 10px; }
+    .sec-head p { font-size: 16px; color: var(--caption); max-width: 52ch; margin-inline: auto; }
 
     .calc-box {
       background: var(--white);
@@ -287,20 +396,13 @@
       flex-direction: column;
       gap: 28px;
     }
-
     .calc-controls {
       display: grid;
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
       gap: 28px;
       align-items: end;
     }
-    .amt-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 12px;
-      gap: 12px;
-    }
+    .amt-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; gap: 12px; }
     .amt-head label { font-size: 14px; font-weight: 700; color: var(--caption); }
     .amt-big { font-size: clamp(28px, 3.2vw, 40px); font-weight: 700; color: var(--ink); }
     input[type="range"] { width: 100%; accent-color: var(--pg); height: 7px; cursor: pointer; }
@@ -336,7 +438,6 @@
     .tbtn.is-on { background: var(--ink); border-color: var(--ink); color: var(--smoke); }
     .tbtn.is-on small { color: var(--tq); }
 
-    /* BIG SIMPLE RESULT PANEL: YOU PAY -> TARGET PROFIT -> TOTAL */
     .result-panel {
       background: var(--ink);
       color: var(--smoke);
@@ -358,7 +459,7 @@
     }
     .rbox.is-tq { border: 1.5px solid var(--tq); }
     .rbox span { font-size: 13px; color: var(--silver); }
-    .rbox strong { font-size: clamp(24px, 3vw, 36px); font-weight: 700; line-height: 1.2; }
+    .rbox strong { font-size: clamp(22px, 2.2vw, 30px); font-weight: 700; line-height: 1.2; white-space: nowrap; }
     .rbox.is-tq strong { color: var(--tq); }
     .rbox small { font-size: 12px; color: var(--gray); }
 
@@ -374,33 +475,22 @@
     }
     .result-bar strong { color: var(--ink); }
 
-    /* 4 Instant Ready-Made Examples (One Glance!) */
-    .examples-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-top: 24px;
-    }
+    .examples-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 24px; }
     .ex-card {
       background: var(--white);
       border: 1px solid var(--hair);
       border-radius: 16px;
       padding: 20px 18px;
       cursor: pointer;
-      text-align: right;
+      text-align: start;
       transition: border-color 0.15s, transform 0.15s;
     }
     .ex-card:hover { border-color: var(--ink); transform: translateY(-2px); }
     .ex-card.is-on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
     .ex-pay { font-size: 12px; color: var(--gray); }
-    .ex-amt { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--ink); margin-block: 4px 12px; }
-    .ex-get {
-      border-top: 1px solid var(--hair);
-      padding-top: 10px;
-      font-size: 12.5px;
-      color: var(--caption);
-    }
-    .ex-get strong { display: block; font-family: var(--mono); font-size: 17px; color: var(--pg); margin-top: 2px; }
+    .ex-amt { font-family: var(--mono); font-size: 20px; font-weight: 700; color: var(--ink); margin-block: 4px 12px; direction: ltr; unicode-bidi: isolate; }
+    .ex-get { border-top: 1px solid var(--hair); padding-top: 10px; font-size: 12.5px; color: var(--caption); }
+    .ex-get strong { display: block; font-family: var(--mono); font-size: 17px; color: var(--pg); margin-top: 2px; direction: ltr; unicode-bidi: isolate; }
 
     .disc-box {
       margin-top: 20px;
@@ -415,7 +505,7 @@
       gap: 10px;
     }
 
-    /* ── 4. START NOW / YOUR TURN (3 Fields + Direct WhatsApp) ── */
+    /* ── 4. YOUR TURN ── */
     .turn-sec {
       background: var(--ink);
       color: var(--smoke);
@@ -490,17 +580,18 @@
     footer p { max-width: 78ch; margin: 6px auto 0; }
 
     @media (max-width: 860px) {
-      .steps-3, .calc-controls, .result-panel, .turn-grid { grid-template-columns: 1fr; }
+      .calc-controls, .result-panel, .turn-grid { grid-template-columns: 1fr; }
       .examples-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 560px) {
       .hd-logo svg { height: 15px; }
-      .hero-nums { grid-template-columns: 1fr; }
-      .f-row, .examples-grid { grid-template-columns: 1fr; }
+      .stage { gap: 20px; }
+      .visual-col { min-height: 275px; }
+      .hero-nums, .f-row, .examples-grid, .econ-kpis, .pay-stats { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .hero-cursor { animation: none; }
+      .hero-cursor, .chain-bar.is-pulse { animation: none; }
       * { transition: none !important; }
     }
   </style>
@@ -515,7 +606,7 @@
       </svg>
     </a>
     <nav class="hd-nav">
-      <a href="#what" data-i18n="nav_w">وش هي RELAY؟</a>
+      <a href="#story" data-i18n="nav_w">كيف نربح؟</a>
       <a href="#calc" data-i18n="nav_c">الحاسبة</a>
       <a href="#turn" data-i18n="nav_t">ابدأ</a>
       <button type="button" class="hd-lang" id="langBtn">EN</button>
@@ -550,61 +641,125 @@
       </div>
 
       <div class="hero-btns">
-        <a href="#calc" class="btn-tq" data-i18n="hb1">احسب كم تحصل ↓</a>
-        <a href="#what" class="btn-out" data-i18n="hb2">وش شغل RELAY؟</a>
+        <a href="#story" class="btn-tq" data-i18n="hb1">شوف كيف نطلع الأرباح ↓</a>
+        <a href="#calc" class="btn-out" data-i18n="hb2">احسب كم تحصل</a>
       </div>
     </div>
   </section>
 
-  <!-- 2. WHAT RELAY DOES — SIMPLE & LIVE IN 10 SECONDS -->
-  <section class="what-sec" id="what">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 data-i18n="w_h">كيف تطلع RELAY فلوس؟ في 3 خطوات.</h2>
-        <p data-i18n="w_p">نموذج عمل B2B واضح ومباشر — بدون تعقيد وبدون حرق كاش لسنوات.</p>
-      </div>
+  <!-- 2. PINNED 3-ACT SCROLL CINEMA (Same Simple Content + Live Motion) -->
+  <section class="story" id="story">
+    <div class="sticky">
+      <div class="stage">
+        <div class="visual-col">
 
-      <!-- Live Animated Signal Strip -->
-      <div class="signal-strip">
-        <div class="signal-text">
-          <strong id="sigMain">مكتب عمارة أو وكالة توقّع عقد اشتراك شهري مع RELAY</strong>
-          <span id="sigSub">● تأسيس 65,000 ريال + اشتراك 25,000 ريال شهرياً</span>
+          <!-- ACT 01: Live B2B Monthly Retainers Sliding In -->
+          <div class="scene is-show" data-act="0">
+            <div class="deal-feed">
+              <div class="deal-row" id="deal1">
+                <div>
+                  <strong data-i18n="d1_t">مكتب معماري — جدة</strong>
+                  <small data-i18n="d1_s">وكلاء AI لدراسات الكتل والمشاريع</small>
+                </div>
+                <div class="deal-amt">
+                  <strong>+65,000 SAR</strong>
+                  <small>+26,000 / mo</small>
+                </div>
+              </div>
+              <div class="deal-row" id="deal2">
+                <div>
+                  <strong data-i18n="d2_t">وكالة تصميم وهوية — الرياض</strong>
+                  <small data-i18n="d2_s">خط إنتاج هويات ومواقع 4× أسرع</small>
+                </div>
+                <div class="deal-amt">
+                  <strong>+55,000 SAR</strong>
+                  <small>+22,000 / mo</small>
+                </div>
+              </div>
+              <div class="deal-row" id="deal3">
+                <div>
+                  <strong data-i18n="d3_t">شركة تسويق — جدة</strong>
+                  <small data-i18n="d3_s">نظام حملات إطلاق ومحتوى يومي</small>
+                </div>
+                <div class="deal-amt">
+                  <strong>+45,000 SAR</strong>
+                  <small>+18,000 / mo</small>
+                </div>
+              </div>
+              <div class="be-pill" id="bePill">
+                <span data-i18n="be_txt">✓ 3 عملاء فقط يغطون كامل المصاريف</span>
+                <span class="mono">BREAK-EVEN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACT 02: Live Sweeping 71% Margin Bar + Target Net Profit -->
+          <div class="scene" data-act="1">
+            <div class="econ-card">
+              <div class="ebar-item">
+                <div class="ebar-head"><strong style="color:var(--tq);" data-i18n="ec_r_lbl">هامش RELAY (أنظمة وكلاء AI)</strong><strong class="num" style="color:var(--tq);" id="barRelayPct">0%</strong></div>
+                <div class="ebar-track"><div class="ebar-fill" id="barRelayFill" style="background: var(--tq);"></div></div>
+              </div>
+              <div class="ebar-item">
+                <div class="ebar-head"><span style="color:var(--gray);" data-i18n="ec_t_lbl">الوكالة التقليدية (رواتب ضخمة)</span><span class="num" style="color:var(--gray);" id="barTradPct">0%</span></div>
+                <div class="ebar-track"><div class="ebar-fill" id="barTradFill" style="background: var(--gray);"></div></div>
+              </div>
+              <div class="econ-kpis">
+                <div class="ekpi"><span data-i18n="ek_1">وعاء المستثمرين</span><strong class="num">45%</strong></div>
+                <div class="ekpi hi"><span data-i18n="ek_2">صافي السنة 1</span><strong class="num">1.6M</strong></div>
+                <div class="ekpi hi"><span data-i18n="ek_3">صافي السنة 2</span><strong class="num">3.0M</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACT 03: Live Annual Profit Payout Card + Rising Bar Chain -->
+          <div class="scene" data-act="2">
+            <div class="payout-card">
+              <div class="pay-top">
+                <div>
+                  <div class="pay-lbl" data-i18n="py_l">مثال تذكرة 50,000 ريال · عقد سنتين (تقديري)</div>
+                  <div class="pay-big" id="payTicker">0 SAR</div>
+                </div>
+                <span class="mono" style="font-size:13px;color:var(--silver);">3.50%</span>
+              </div>
+
+              <div class="ag-chain">
+                <svg viewBox="0 0 560 92" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect id="cb0" class="chain-bar" x="10"  y="60" width="96" height="22" rx="11" fill="#2A2A32"/>
+                  <rect id="cb1" class="chain-bar" x="96"  y="50" width="96" height="22" rx="11" fill="#3A3A44"/>
+                  <rect id="cb2" class="chain-bar" x="182" y="40" width="96" height="22" rx="11" fill="#848486"/>
+                  <rect id="cb3" class="chain-bar" x="268" y="30" width="96" height="22" rx="11" stroke="#BDBDBF" stroke-width="2" fill="none"/>
+                  <rect id="cb4" class="chain-bar" x="354" y="20" width="96" height="22" rx="11" stroke="#848486" stroke-width="1.8" fill="none"/>
+                  <rect id="cb5" class="chain-bar" x="440" y="10" width="96" height="22" rx="11" stroke="#5A5A62" stroke-width="1.8" fill="none"/>
+                </svg>
+              </div>
+
+              <div class="pay-stats">
+                <div class="pstat">
+                  <span data-i18n="ps_1">طريقة التحويل</span>
+                  <strong data-i18n="ps_1v">سنوي بعد القوائم المراجَعة</strong>
+                </div>
+                <div class="pstat">
+                  <span data-i18n="ps_2">الإجمالي مع استرداد رأس المال</span>
+                  <strong class="num" style="color:var(--tq);">211,000 SAR</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
-        <div class="signal-bars" id="sigBars" aria-hidden="true">
-          <div class="sbar is-lit"></div>
-          <div class="sbar"></div>
-          <div class="sbar"></div>
-          <div class="sbar"></div>
+
+        <!-- Constant 24px Subtitle Caption + 3 Clickable Step Bars -->
+        <div class="caps">
+          <div class="cap-eyebrow" id="capEye">01 — نشاط RELAY</div>
+          <div class="cap-title" id="capTitle">وكلاء AI يشتغلون داخل الشركات <em>بعقود شهرية</em>.</div>
+          <div class="cap-sub" id="capSub">3 عملاء فقط يغطون كل المصاريف الثابتة — وأي عميل بعدهم يصب في الأرباح.</div>
+          <div class="segs" role="tablist" aria-label="Story steps">
+            <button type="button" class="seg is-on" data-jump="0" aria-label="Step 1"></button>
+            <button type="button" class="seg" data-jump="1" aria-label="Step 2"></button>
+            <button type="button" class="seg" data-jump="2" aria-label="Step 3"></button>
+          </div>
         </div>
-      </div>
-
-      <div class="steps-3">
-        <article class="step-card">
-          <div>
-            <div class="step-num">01 — النشاط</div>
-            <h3 data-i18n="s1_h">وكلاء AI يشتغلون داخل الشركات</h3>
-            <p data-i18n="s1_p">نبني لمكاتب العمارة ووكالات التصميم والتسويق أنظمة وكلاء تنفّذ الشغل اليومي بسرعة 4×، مع بقاء القرار النهائي بيد فريقهم.</p>
-          </div>
-          <div class="step-foot" data-i18n="s1_f">السوق المستهدف: جدة والرياض</div>
-        </article>
-
-        <article class="step-card">
-          <div>
-            <div class="step-num">02 — الربحية</div>
-            <h3 data-i18n="s2_h">3 عملاء فقط يغطون كل المصاريف</h3>
-            <p data-i18n="s2_p">لأن الشغل ينفّذه نظام وكلاء بدون تضخم رواتب، هامشنا الإجمالي يصل 71%. أي عميل بعد العميل الثالث يصب مباشرة في الأرباح.</p>
-          </div>
-          <div class="step-foot" data-i18n="s2_f">المستهدف: 12 عميل (سنة 1) · 22 عميل (سنة 2)</div>
-        </article>
-
-        <article class="step-card is-hi">
-          <div>
-            <div class="step-num">03 — أرباحك</div>
-            <h3 data-i18n="s3_h">تحويل أرباحك سنوياً لحسابك</h3>
-            <p data-i18n="s3_p">نخصّص 45% من صافي الأرباح المدققة لوعاء الجولة (سقف 600 ألف). تستلم حصتك سنوياً بعد اعتماد القوائم المالية، وتسترد رأس مالك بنهاية العقد.</p>
-          </div>
-          <div class="step-foot" data-i18n="s3_f">عقد مضاربة لمدة سنة أو سنتين · تحويل سنوي</div>
-        </article>
       </div>
     </div>
   </section>
@@ -649,7 +804,6 @@
           </div>
         </div>
 
-        <!-- 3 Crystal Clear Numbers -->
         <div class="result-panel">
           <div class="rbox">
             <span data-i18n="r1_l">أنت تدفع</span>
@@ -664,18 +818,17 @@
           <div class="rbox">
             <span data-i18n="r3_l">الإجمالي مع رأس مالك</span>
             <strong class="num" id="outTotal">211,000 SAR</strong>
-            <small id="outRoi">عائد تقديري +322% خلال سنتين</small>
+            <small id="outRoi">عائد مستهدف +322% خلال سنتين</small>
           </div>
         </div>
 
         <div class="result-bar">
-          <span id="outTierLine">الشريحة: <strong>شريك نامي (Growth)</strong> — تحويل أرباح سنوي + تقارير أداء دورية</span>
+          <span id="outTierLine">الشريحة: <strong>شريك نامي (Growth)</strong> — تحويل أرباح سنوي + مراجعة نصف سنوية</span>
           <a href="#turn" class="btn-tq" style="padding: 10px 22px; font-size: 14px;" data-i18n="c_go">اطلب العقد والبيتش ديك ←</a>
         </div>
       </div>
 
-      <!-- 4 One-Glance Cards -->
-      <div class="examples-grid" id="exGrid">
+      <div class="examples-grid">
         <button type="button" class="ex-card" data-a="5000">
           <div class="ex-pay" data-i18n="ex_pay">تدفع</div>
           <div class="ex-amt">5,000 SAR</div>
@@ -701,13 +854,13 @@
       <div class="disc-box">
         <span class="bar-pill pg" style="margin-top:6px;"></span>
         <span data-i18n="c_disc">
-          إفصاح مهم بشفافية: جميع الأرقام المعروضة هي <strong>توقعات مستهدفة استرشادية غير مضمونة</strong> مبنية على تحقيق خطة التوسع (12 عميل بالسنة الأولى بصافي مستهدف 1.6M ريال و22 عميلاً بالسنة الثانية بصافي 3.0M ريال). الأرباح الفعلية تُوزّع حصراً من صافي الربح المدقق وفق أحكام عقد المضاربة الشرعية.
+          إفصاح مهم بشفافية: جميع الأرقام المعروضة هي توقعات مستهدفة استرشادية غير مضمونة مبنية على تحقيق خطة التوسع (12 عميل بالسنة الأولى بصافي مستهدف 1.6M ريال و22 عميلاً بالسنة الثانية بصافي 3.0M ريال). الأرباح الفعلية تُحوّل سنوياً حصراً من صافي الربح المدقق وفق أحكام عقد المضاربة الشرعية.
         </span>
       </div>
     </div>
   </section>
 
-  <!-- 4. YOUR TURN (Ultra-Short Form -> Direct WhatsApp) -->
+  <!-- 4. YOUR TURN -->
   <section class="turn-sec" id="turn">
     <div class="wrap">
       <div class="turn-grid">
@@ -781,39 +934,111 @@
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let lang = "ar";
     let term = 2;
+    let activeAct = -1;
+    let actTimers = [];
 
-    // Live cycling signal strip (keeps motion alive without clutter!)
-    const SIGNALS = {
+    function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
+    function clearActTimers() { actTimers.forEach(t => { clearTimeout(t); clearInterval(t); }); actTimers = []; }
+
+    // 3-Act Pinned Scroll Cinema
+    const ACT_META = {
       ar: [
-        { m: "01 · مكتب معماري أو وكالة توقّع عقداً شهرياً مع RELAY", s: "● تأسيس 65,000 ريال + اشتراك 25,000 ريال شهرياً" },
-        { m: "02 · وكلاء RELAY ينفّذون الإنتاج بسرعة 4× وبهامش 71%", s: "● 3 عملاء فقط يغطون كافة المصاريف التشغيلية الثابتة" },
-        { m: "03 · صافي الأرباح يتجمع طوال السنة داخل وعاء الجولة (45%)", s: "● صافي ربح مستهدف 1.6M (سنة 1) و3.0M (سنة 2)" },
-        { m: "04 · دورك — تُحوّل حصتك من صافي الأرباح سنوياً لحسابك", s: "● عقد مضاربة لمدة سنة أو سنتين + قوائم سنوية مراجَعة" }
+        { eye: "01 — نشاط RELAY", title: "وكلاء AI يشتغلون داخل الشركات <em>بعقود شهرية</em>.", sub: "3 عملاء فقط يغطون كل المصاريف الثابتة — وأي عميل بعدهم يصب في الأرباح." },
+        { eye: "02 — الربحية", title: "هامش إجمالي <em>71%</em> بدون تضخم رواتب.", sub: "المستهدف 12 عميلاً بالسنة الأولى (1.6M صافي) و22 عميلاً بالثانية (3.0M صافي)." },
+        { eye: "03 — أرباحك", title: "تحويل أرباح <em>سنوي</em> من وعاء 45%.", sub: "عقد مضاربة لمدة سنة أو سنتين — تستلم أرباحك سنوياً وتسترد رأس مالك بنهاية المدة." }
       ],
       en: [
-        { m: "01 · Studio or agency signs a monthly B2B retainer with RELAY", s: "● 65,000 SAR setup + 25,000 SAR monthly retainer" },
-        { m: "02 · RELAY AI agents deliver 4× faster at 71% gross margin", s: "● Only 3 active clients cover all fixed operating costs" },
-        { m: "03 · Net operating profit builds in the 45% investor pool", s: "● Target net profit: 1.6M SAR (Yr 1) & 3.0M SAR (Yr 2)" },
-        { m: "04 · Your turn — annual profit distributions wired to your account", s: "● 1 or 2-year Sharia Mudarabah contract + audited annual close" }
+        { eye: "01 — WHAT RELAY DOES", title: "AI AGENTS INSIDE STUDIOS ON <em>MONTHLY RETAINERS</em>.", sub: "Just 3 active clients cover fixed costs — every client beyond flows to profit." },
+        { eye: "02 — MARGINS", title: "<em>71%</em> GROSS MARGIN WITHOUT AGENCY PAYROLL.", sub: "Targeting 12 clients in Yr 1 (1.6M SAR net) and 22 in Yr 2 (3.0M SAR net)." },
+        { eye: "03 — YOUR PAYOUT", title: "<em>ANNUAL</em> PROFIT PAYOUTS FROM A 45% POOL.", sub: "1 or 2-year Sharia Mudarabah contract — audited annual transfers plus capital return." }
       ]
     };
-    let sigIdx = 0;
-    function renderSig() {
-      const item = SIGNALS[lang][sigIdx];
-      document.getElementById("sigMain").textContent = item.m;
-      document.getElementById("sigSub").textContent = item.s;
-      document.querySelectorAll("#sigBars .sbar").forEach((b, i) => {
-        b.classList.toggle("is-lit", i === sigIdx);
-        b.classList.toggle("is-done", i < sigIdx);
-      });
-    }
-    if (!reducedMotion) {
-      setInterval(() => { sigIdx = (sigIdx + 1) % 4; renderSig(); }, 2800);
+
+    function runAct0() {
+      const ids = ["deal1", "deal2", "deal3", "bePill"];
+      ids.forEach(id => document.getElementById(id).classList.remove("is-in"));
+      if (reducedMotion) { ids.forEach(id => document.getElementById(id).classList.add("is-in")); return; }
+      ids.forEach((id, i) => actTimers.push(setTimeout(() => document.getElementById(id).classList.add("is-in"), 80 + i * 210)));
     }
 
-    // Ultra-Simple Enterprise 45% Pool Math (1.6M Yr1 / 3.0M Yr2 Base Target — Non-Guaranteed)
-    const Y1_NET = 1600000;
-    const Y2_NET = 3000000;
+    function runAct1() {
+      const rF = document.getElementById("barRelayFill"), tF = document.getElementById("barTradFill");
+      const rP = document.getElementById("barRelayPct"), tP = document.getElementById("barTradPct");
+      if (reducedMotion) { rF.style.width = "71%"; tF.style.width = "38%"; rP.textContent = "71%"; tP.textContent = "38%"; return; }
+      rF.style.width = "0%"; tF.style.width = "0%"; rP.textContent = "0%"; tP.textContent = "0%";
+      actTimers.push(setTimeout(() => {
+        rF.style.width = "71%"; tF.style.width = "38%";
+        let k = 0;
+        const iv = setInterval(() => {
+          k += 3;
+          rP.textContent = Math.min(71, k) + "%";
+          tP.textContent = Math.min(38, Math.round(k * 38 / 71)) + "%";
+          if (k >= 71) clearInterval(iv);
+        }, 24);
+        actTimers.push(iv);
+      }, 100));
+    }
+
+    function runAct2() {
+      const el = document.getElementById("payTicker");
+      const cb2 = document.getElementById("cb2"), cb3 = document.getElementById("cb3");
+      const target = 161000;
+      if (reducedMotion) { el.textContent = "+161,000 SAR"; cb3.setAttribute("fill", "#00E1B3"); cb3.removeAttribute("stroke"); return; }
+      cb2.classList.add("is-pulse");
+      cb3.setAttribute("fill", "none"); cb3.setAttribute("stroke", "#BDBDBF");
+      let step = 0;
+      const iv = setInterval(() => {
+        step++;
+        const e = 1 - Math.pow(1 - step / 24, 3);
+        el.textContent = "+" + fmt(target * e) + " SAR";
+        if (step >= 24) {
+          clearInterval(iv);
+          cb2.classList.remove("is-pulse");
+          cb3.setAttribute("fill", "#00E1B3");
+          cb3.removeAttribute("stroke");
+        }
+      }, 34);
+      actTimers.push(iv);
+    }
+
+    function showAct(idx, force) {
+      if (idx === activeAct && !force) return;
+      activeAct = idx;
+      clearActTimers();
+      document.querySelectorAll(".scene").forEach((s, i) => s.classList.toggle("is-show", i === idx));
+      document.querySelectorAll(".seg").forEach((s, i) => {
+        s.classList.toggle("is-on", i === idx);
+        s.classList.toggle("is-done", i < idx);
+      });
+      const m = ACT_META[lang][idx];
+      document.getElementById("capEye").textContent = m.eye;
+      document.getElementById("capTitle").innerHTML = m.title;
+      document.getElementById("capSub").textContent = m.sub;
+      if (idx === 0) runAct0();
+      else if (idx === 1) runAct1();
+      else runAct2();
+    }
+
+    const storyEl = document.getElementById("story");
+    window.addEventListener("scroll", () => {
+      const rect = storyEl.getBoundingClientRect();
+      const total = storyEl.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const p = Math.max(0, Math.min(0.999, -rect.top / total));
+      showAct(Math.min(2, Math.floor(p * 3)), false);
+    }, { passive: true });
+
+    document.querySelectorAll(".seg").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.jump);
+        const total = storyEl.offsetHeight - window.innerHeight;
+        window.scrollTo({ top: storyEl.offsetTop + (idx + 0.18) * (total / 3), behavior: "smooth" });
+        showAct(idx, true);
+      });
+    });
+
+    // Ultra-Simple Calculator (Annual Payouts, 45% Pool, 1.6M / 3.0M Target)
+    const Y1_NET = 1600000, Y2_NET = 3000000;
     let curProfit = 161000, curTotal = 211000, rafId = null;
 
     function getTier(amt) {
@@ -821,8 +1046,6 @@
       if (amt >= 50000)  return { ar: "شريك نامي (Growth)", en: "Growth Partner", r1: 0.60, r2: 0.70, perkAr: "تحويل أرباح سنوي + مراجعة نصف سنوية", perkEn: "Annual payout + semi-annual review" };
       return { ar: "شريك داعم (Catalyst)", en: "Catalyst Partner", r1: 0.55, r2: 0.65, perkAr: "تحويل أرباح سنوي + تقارير أداء دورية", perkEn: "Annual payout + periodic reports" };
     }
-
-    function fmt(n) { return Math.round(n).toLocaleString("en-US"); }
 
     function updateCalc() {
       const amt = Number(document.getElementById("amtRange").value);
@@ -849,18 +1072,14 @@
         ? `الشريحة: <strong>${t.ar}</strong> — ${t.perkAr}`
         : `Tier: <strong>${t.en}</strong> — ${t.perkEn}`;
 
-      document.querySelectorAll(".pill, .ex-card").forEach(el => {
-        el.classList.toggle("is-on", Number(el.dataset.a) === amt);
-      });
+      document.querySelectorAll(".pill, .ex-card").forEach(el => el.classList.toggle("is-on", Number(el.dataset.a) === amt));
 
-      // Sync form selects
       const sel = document.getElementById("fAmt");
       if (amt >= 150000) sel.selectedIndex = 2;
       else if (amt >= 50000) sel.selectedIndex = 1;
       else sel.selectedIndex = 0;
       document.getElementById("fTerm").selectedIndex = term === 2 ? 0 : 1;
 
-      // Smooth rolling number ticker
       if (rafId) cancelAnimationFrame(rafId);
       const sP = curProfit, sT = curTotal, t0 = performance.now();
       function tick(now) {
@@ -876,37 +1095,34 @@
     }
 
     document.getElementById("amtRange").addEventListener("input", updateCalc);
-    document.querySelectorAll(".pill, .ex-card").forEach(el => {
-      el.addEventListener("click", () => {
-        document.getElementById("amtRange").value = el.dataset.a;
-        updateCalc();
-      });
-    });
-    document.querySelectorAll("#termTogs .tbtn").forEach(b => {
-      b.addEventListener("click", () => {
-        term = Number(b.dataset.t);
-        document.querySelectorAll("#termTogs .tbtn").forEach(x => x.classList.toggle("is-on", x === b));
-        updateCalc();
-      });
-    });
+    document.querySelectorAll(".pill, .ex-card").forEach(el => el.addEventListener("click", () => { document.getElementById("amtRange").value = el.dataset.a; updateCalc(); }));
+    document.querySelectorAll("#termTogs .tbtn").forEach(b => b.addEventListener("click", () => {
+      term = Number(b.dataset.t);
+      document.querySelectorAll("#termTogs .tbtn").forEach(x => x.classList.toggle("is-on", x === b));
+      updateCalc();
+    }));
 
     const I18N = {
       ar: {
-        nav_w: "وش هي RELAY؟", nav_c: "الحاسبة", nav_t: "ابدأ",
+        nav_w: "كيف نربح؟", nav_c: "الحاسبة", nav_t: "ابدأ",
         h_tag: "جولة مشاركة أرباح خاصة — جدة، 2026",
         h_title: "تدفع في RELAY.<br/>تشاركنا <em>صافي الأرباح</em><span class=\"hero-cursor\" aria-hidden=\"true\"></span>",
         h_sub: "نبني «وكلاء ذكاء اصطناعي» يشتغلون بعقود شهرية داخل مكاتب العمارة والتصميم والتسويق في السعودية — وتقدر تشاركنا الأرباح بعقد مضاربة لمدة سنة أو سنتين، وتستلم أرباحك سنوياً.",
         hn1: "ريال · نطاق المشاركة", hn2: "من صافي الأرباح للمستثمرين", hn3: "تقييم التوسع المستهدف",
-        hb1: "احسب كم تحصل ↓", hb2: "وش شغل RELAY؟",
-        w_h: "كيف تطلع RELAY فلوس؟ في 3 خطوات.", w_p: "نموذج عمل B2B واضح ومباشر — بدون تعقيد وبدون حرق كاش لسنوات.",
-        s1_h: "وكلاء AI يشتغلون داخل الشركات", s1_p: "نبني لمكاتب العمارة ووكالات التصميم والتسويق أنظمة وكلاء تنفّذ الشغل اليومي بسرعة 4×، مع بقاء القرار النهائي بيد فريقهم.", s1_f: "السوق المستهدف: جدة والرياض",
-        s2_h: "3 عملاء فقط يغطون كل المصاريف", s2_p: "لأن الشغل ينفّذه نظام وكلاء بدون تضخم رواتب، هامشنا الإجمالي يصل 71%. أي عميل بعد العميل الثالث يصب مباشرة في الأرباح.", s2_f: "المستهدف: 12 عميل (سنة 1) · 22 عميل (سنة 2)",
-        s3_h: "تحويل أرباحك سنوياً لحسابك", s3_p: "نخصّص 45% من صافي الأرباح المدققة لوعاء الجولة (سقف 600 ألف). تستلم حصتك سنوياً بعد اعتماد القوائم المالية، وتسترد رأس مالك بنهاية العقد.", s3_f: "عقد مضاربة لمدة سنة أو سنتين · تحويل سنوي",
+        hb1: "شوف كيف نطلع الأرباح ↓", hb2: "احسب كم تحصل",
+        d1_t: "مكتب معماري — جدة", d1_s: "وكلاء AI لدراسات الكتل والمشاريع",
+        d2_t: "وكالة تصميم وهوية — الرياض", d2_s: "خط إنتاج هويات ومواقع 4× أسرع",
+        d3_t: "شركة تسويق — جدة", d3_s: "نظام حملات إطلاق ومحتوى يومي",
+        be_txt: "✓ 3 عملاء فقط يغطون كامل المصاريف",
+        ec_r_lbl: "هامش RELAY (أنظمة وكلاء AI)", ec_t_lbl: "الوكالة التقليدية (رواتب ضخمة)",
+        ek_1: "وعاء المستثمرين", ek_2: "صافي السنة 1", ek_3: "صافي السنة 2",
+        py_l: "مثال تذكرة 50,000 ريال · عقد سنتين (تقديري)",
+        ps_1: "طريقة التحويل", ps_1v: "سنوي بعد القوائم المراجَعة", ps_2: "الإجمالي مع استرداد رأس المال",
         c_h: "تدفع كذا ← تحصل كذا.", c_p: "اختر المبلغ والمدة وشوف النتيجة مباشرة — بدون تعقيد.",
         c_l: "كم حاب تستثمر؟", c_t: "مدة العقد:", t1: "سنة واحدة", t1s: "12 شهراً", t2: "سنتان ★", t2s: "عائد أكبر",
         r1_l: "أنت تدفع", r2_l: "أرباحك المستهدفة (تقديري)", r3_l: "الإجمالي مع رأس مالك",
         c_go: "اطلب العقد والبيتش ديك ←", ex_pay: "تدفع", ex_get: "أرباح مستهدفة (سنتين)",
-        c_disc: "إفصاح مهم بشفافية: جميع الأرقام المعروضة هي توقعات مستهدفة استرشادية غير مضمونة مبنية على تحقيق خطة التوسع (12 عميل بالسنة الأولى بصافي مستهدف 1.6M ريال و22 عميلاً بالسنة الثانية بصافي 3.0M ريال). الأرباح الفعلية تُوزّع سنوياً حصراً من صافي الربح المدقق وفق أحكام عقد المضاربة الشرعية.",
+        c_disc: "إفصاح مهم بشفافية: جميع الأرقام المعروضة هي توقعات مستهدفة استرشادية غير مضمونة مبنية على تحقيق خطة التوسع (12 عميل بالسنة الأولى بصافي مستهدف 1.6M ريال و22 عميلاً بالسنة الثانية بصافي 3.0M ريال). الأرباح الفعلية تُحوّل سنوياً حصراً من صافي الربح المدقق وفق أحكام عقد المضاربة الشرعية.",
         tn_h: "الدور عليك.", tn_p: "سجّل اسمك وجوالك لنرسل لك ملف العرض الكامل (Pitch Deck) ومسودة العقد على الواتساب مباشرة، أو نرتّب مكالمة 10 دقائق مع المؤسس.",
         mt1: "عقد مضاربة شرعي يُعتمد من محامٍ سعودي قبل التوقيع", mt2: "تحويل أرباح سنوي مع قوائم مالية مراجَعة من محاسب قانوني", mt3: "سقف الجولة 600,000 ريال فقط — جدة، المملكة العربية السعودية",
         fl_n: "الاسم *", fl_p: "رقم الواتساب *", fl_a: "المبلغ المقترح", fl_t: "المدة",
@@ -917,16 +1133,20 @@
         ft_l: "إفصاح: صفحة تعريفية استكشافية ضمن دعوة خاصة محدودة وليست طرحاً عاماً لأوراق مالية ولا ضماناً لأي عائد. جميع الشراكات تخضع لعقد خطي معتمد قانونياً في المملكة."
       },
       en: {
-        nav_w: "What is RELAY?", nav_c: "Calculator", nav_t: "Start",
+        nav_w: "How We Earn", nav_c: "Calculator", nav_t: "Start",
         h_tag: "PRIVATE PROFIT-SHARING ROUND — JEDDAH, 2026",
         h_title: "INVEST IN RELAY.<br/>SHARE OUR <em>NET PROFITS</em><span class=\"hero-cursor\" aria-hidden=\"true\"></span>",
-        h_sub: "We build AI agents on monthly B2B retainers for Saudi architecture offices, design agencies, and marketing firms — join via a 1 or 2-year Mudarabah profit-share contract with annual profit payouts.",
+        h_sub: "We build AI agents on monthly B2B retainers for Saudi architecture offices, design agencies, and marketing firms — join via a 1 or 2-year Mudarabah contract with annual profit payouts.",
         hn1: "SAR · Ticket Range", hn2: "Net Profit Pool for Investors", hn3: "Target Expansion Valuation",
-        hb1: "See What You Earn ↓", hb2: "How RELAY Works",
-        w_h: "HOW RELAY MAKES MONEY IN 3 STEPS.", w_p: "Simple B2B recurring cashflow — no 7-year wait for an exit.",
-        s1_h: "AI Agents Inside B2B Studios", s1_p: "We install custom AI production agents inside architecture, branding, and marketing teams, accelerating delivery 4× while their humans approve every decision.", s1_f: "Target Market: Jeddah & Riyadh",
-        s2_h: "Break-Even at Just 3 Clients", s2_p: "Without heavy agency payroll, gross margins hit 71%. Just 3 active retainers cover fixed costs — every client beyond flows into profit.", s2_f: "Target: 12 Clients (Yr 1) · 22 (Yr 2)",
-        s3_h: "Annual Profit Transfers", s3_p: "45% of audited net operating profit is allocated to this 600K SAR round. Annual profit payouts after audited close, plus principal redemption at maturity.", s3_f: "1 or 2-Year Mudarabah · Annual Payout",
+        hb1: "See How Profits Build ↓", hb2: "Calculate Returns",
+        d1_t: "Architecture Office — Jeddah", d1_s: "AI agents for massing & project studies",
+        d2_t: "Branding Agency — Riyadh", d2_s: "4× faster identity & web production",
+        d3_t: "Marketing Firm — Jeddah", d3_s: "Launch campaigns & daily content system",
+        be_txt: "✓ Just 3 clients cover all fixed costs",
+        ec_r_lbl: "RELAY Margin (AI Agent Systems)", ec_t_lbl: "Traditional Agency (Heavy Payroll)",
+        ek_1: "Investor Pool", ek_2: "Yr 1 Net", ek_3: "Yr 2 Net",
+        py_l: "Example 50,000 SAR · 2-Yr Contract (Illustrative)",
+        ps_1: "Payout Schedule", ps_1v: "Annual after audited close", ps_2: "Total with Capital Return",
         c_h: "YOU PAY X. TARGET PROFIT Y.", c_p: "Pick your ticket and duration — see your numbers instantly.",
         c_l: "How much would you like to invest?", c_t: "Contract Term:", t1: "1 Year", t1s: "12 Months", t2: "2 Years ★", t2s: "Higher Return",
         r1_l: "You Invest", r2_l: "Target Profit (Illustrative)", r3_l: "Total with Capital Return",
@@ -951,7 +1171,7 @@
       const d = I18N[lang];
       document.querySelectorAll("[data-i18n]").forEach(el => { const k = el.getAttribute("data-i18n"); if (d[k]) el.textContent = d[k]; });
       document.querySelectorAll("[data-i18n-html]").forEach(el => { const k = el.getAttribute("data-i18n-html"); if (d[k]) el.innerHTML = d[k]; });
-      renderSig();
+      showAct(activeAct < 0 ? 0 : activeAct, true);
       updateCalc();
     });
 
@@ -977,7 +1197,7 @@
         : `<strong>Request ready — Ref <span class="mono">${ref}</span></strong><br/><a class="btn-tq" style="margin-top:10px;padding:10px 20px;font-size:13.5px;" href="${waUrl}" target="_blank" rel="noopener">Open RELAY WhatsApp</a>`;
     });
 
-    renderSig();
+    showAct(0, true);
     updateCalc();
   </script>
 </body>
